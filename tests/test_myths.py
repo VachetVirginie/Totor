@@ -97,3 +97,34 @@ class MythsTests(unittest.TestCase):
             with Image.open(root/'episodes/ep_1.jpg') as image:
                 self.assertEqual(image.size,(1600,1600))
                 self.assertEqual(image.mode,'RGB')
+
+
+    def test_custom_illustration_is_preserved(self):
+        from PIL import Image
+        from episode_images import ensure_episode_images
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/'mythes').mkdir();(root/'assets').mkdir()
+            cover=root/'assets/cover-mythes.jpg'
+            Image.new('RGB',(16,16),'blue').save(cover)
+            custom=root/'mythes/ep_1-illustration.jpg'
+            Image.new('RGB',(16,16),'red').save(custom)
+            original=custom.read_bytes()
+            ep=dict(number=1,titre='Un soleil pressé',texte='Un conte.',audio='ep_1.mp3',image=custom.name,image_kind='illustration')
+            (root/'mythes/ep_1.json').write_text(json.dumps(ep))
+            ensure_episode_images(root)
+            ensure_episode_images(root)
+            self.assertEqual(custom.read_bytes(),original)
+            result=json.loads((root/'mythes/ep_1.json').read_text())
+            self.assertEqual(result['image'],custom.name)
+            self.assertEqual(result['image_kind'],'illustration')
+
+    def test_automatic_miniature_reuses_illustrated_show_cover(self):
+        from PIL import Image
+        from episode_images import ensure_episode_images
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/'episodes').mkdir();(root/'assets').mkdir()
+            cover=root/'assets/cover.jpg';Image.new('RGB',(16,16),'gold').save(cover)
+            ep=dict(number=1,titre='Une quête',texte='Un conte.',audio='ep_1.mp3')
+            (root/'episodes/ep_1.json').write_text(json.dumps(ep))
+            ensure_episode_images(root)
+            self.assertEqual((root/'episodes/ep_1.jpg').read_bytes(),cover.read_bytes())

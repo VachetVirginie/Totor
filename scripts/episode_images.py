@@ -1,6 +1,7 @@
-"""Cartes graphiques d'épisode créées localement, sans API d'image."""
+"""Miniatures par émission et illustrations personnalisées, sans appel API en génération automatique."""
 import json
 import hashlib
+import re
 import shutil
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -84,7 +85,7 @@ def ensure_episode_images(root):
         fingerprint=hashlib.sha256(cover.read_bytes()).hexdigest() if cover.exists() else ''
         for episode in history(root,collection):
             filename=episode.get('image', f"ep_{episode['number']}.jpg")
-            if not __import__('re').fullmatch(r'ep_[0-9]+(?:-[a-z0-9-]+)?\.jpg', filename):
+            if not re.fullmatch(r'ep_[0-9]+(?:-[a-z0-9-]+)?\.jpg', filename):
                 raise ValueError('Nom de miniature invalide.')
             destination=root/series['data']/filename
             if episode.get('image_kind') == 'illustration':

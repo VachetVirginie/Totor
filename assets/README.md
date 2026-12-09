@@ -6,4 +6,4 @@
 
 - `cover-mythes.jpg` : couverture distincte de Quand le monde rêvait, JPEG RGB 1600 × 1600. Illustration maîtresse : `mythes-reference.png`, prompt dans `docs/cover-mythes-prompt.txt`.
 - `jingle-mythes.mp3` : motif original distinct en ré, fa, la, do, la, sol, fa, ré. Création locale : `scripts/create_jingle.py --collection mythes`.
-- Chaque épisode possède sa propre carte graphique `ep_N.jpg` dans son dossier de collection ; elle est générée localement depuis son titre, sans API d’image.
+- Chaque épisode possède un fichier de miniature dans son dossier de collection : couverture illustrée de son émission ou illustration personnalisée conservée. Le titre et la description restent propres à chaque épisode.

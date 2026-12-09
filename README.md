@@ -89,7 +89,7 @@ Le titre, la description et l'auteur publics sont centralisés dans **`podcast.j
 - **Hector & Braise — Les quêtes du soir** : `podcast.json`, pages `hector-braise/`, épisodes du dépôt `episodes/`, flux historique inchangé `feed.xml`.
 - **Quand le monde rêvait** : `mythes.json`, pages `mythes/`, épisodes du dépôt `mythes/`, flux `mythes/feed.xml`.
 - Chaque récit a sa page `episode-N.html` au sein de sa collection.
-- Le titre, la description et l'image de chaque épisode sont sauvegardés dans `ep_N.json`, `ep_N.jpg` et une fiche `ep_N.md` lisible sur GitHub.
+- Le titre, la description et l'image de chaque épisode sont sauvegardés dans `ep_N.json`, le fichier de miniature référencé dans son champ `image`, et une fiche `ep_N.md` lisible sur GitHub.
 - Les miniatures automatiques reprennent la couverture illustrée de chaque émission dans un fichier propre à chaque épisode, sans appel à une API d’image. Une illustration personnalisée (`image_kind: illustration`) est conservée et ne sera pas remplacée à la reconstruction. Le pilote de Māui possède sa propre illustration.
 
 ### Origine et choix des mythes
