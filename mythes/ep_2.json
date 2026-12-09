@@ -1,0 +1,22 @@
+{
+  "titre": "Amaterasu et le miroir rond",
+  "description": "Au Japon, on raconte qu’une déesse nommée Amaterasu apportait la lumière au monde. Elle était la déesse du Soleil. Quand elle paraissait dans le ciel, les chemins devenaient visibles, les fleurs ouvraient leurs pétales et les gens pouvaient travailler dans leurs jardins.",
+  "texte": "Au Japon, on raconte qu’une déesse nommée Amaterasu apportait la lumière au monde. Elle était la déesse du Soleil. Quand elle paraissait dans le ciel, les chemins devenaient visibles, les fleurs ouvraient leurs pétales et les gens pouvaient travailler dans leurs jardins.\n\nAmaterasu avait un frère, Susanoo. Il était puissant et remuant. Un jour, il fit tant de dégâts près de chez elle qu’Amaterasu eut du chagrin. Elle ne voulait plus le voir. Elle entra dans une grotte et roula une grosse pierre devant la porte.\n\nAussitôt, le monde s’assombrit. Dans les jardins, les habitants ne distinguaient plus les fleurs des feuilles. Les oiseaux attendaient le matin sans comprendre pourquoi il ne venait pas. Et Amaterasu restait seule derrière sa pierre.\n\nLes autres dieux se réunirent. Ils voulaient retrouver la lumière, mais aussi leur amie. L’un appela doucement : « Amaterasu, nous sommes là. » Elle ne répondit pas. Un autre poussa la pierre. Elle ne bougea pas.\n\nParmi eux se trouvait Uzume, une déesse qui savait danser et faire rire. Elle regarda la grotte, puis ses compagnons. « Si nous lui donnions envie de sortir ? » demanda-t-elle.\n\nIls accrochèrent un miroir rond aux branches d’un arbre devant l’entrée. Uzume monta sur une cuve renversée et frappa des pieds : toc, toc, toc ! Un dieu voulut l’imiter, mais il trébucha sur ses propres sandales. Les autres se mirent à rire.\n\nDans la grotte, Amaterasu leva la tête. Personne ne riait d’elle. Quelque chose se passait dehors, et elle avait envie de savoir quoi. « Pourquoi êtes-vous si joyeux ? » demanda-t-elle derrière la pierre.\n\n« Viens voir ! » répondit Uzume. Amaterasu poussa un peu la pierre. Un trait de lumière s’étira jusqu’à l’arbre. Dans le miroir apparut un visage lumineux. La déesse se pencha : c’était le sien !\n\nElle ouvrit davantage. Uzume lui tendit la main. Amaterasu hésita, puis sortit tout à fait. Ses compagnons l’accueillirent. La grotte resta derrière elle et la lumière revint sur les chemins.\n\nTrès loin de là, une enfant retrouva son arrosoir au pied d’un massif. Elle vit d’abord une fleur jaune, puis une blanche. Sur le toit, l’oiseau se mit enfin à chanter. Devant la grotte, Uzume reprit son petit pas de danse. Cette fois, Amaterasu tapa doucement dans ses mains pour l’accompagner.",
+  "language": "fr-FR",
+  "tradition": "japonaise",
+  "catalog_id": "amaterasu-et-le-miroir",
+  "catalog_commit": "b7356ad7564f4247143c930029af901e8ad211e9",
+  "catalog_repo": "VachetVirginie/petits-mythes",
+  "collection": "mythes",
+  "batch_id": "github-48384822248",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "number": 2,
+  "audio": "ep_2.mp3",
+  "duration": 153,
+  "pub_date": "Wed, 09 Dec 2026 19:23:03 +0000",
+  "image": "ep_2.jpg",
+  "image_title": "Amaterasu et le miroir rond",
+  "image_kind": "show-cover",
+  "image_cover_hash": "b41af65e66edb8063f8957dc31f3bbebede5919b913014e734caded2e15ff153"
+}
