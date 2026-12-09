@@ -28,7 +28,7 @@ class PodcastTests(unittest.TestCase):
             (root / 'assets').mkdir()
             for number in (1, 3):
                 demo_audio(root / f'episodes/ep_{number}.wav')
-                ep = dict(number=number, titre='<script> & la clé', texte='Un conte <doux> & calme.', audio=f'ep_{number}.wav', duration=1, language='fr-FR', pub_date='Wed, 09 Dec 2026 07:00:00 +0000')
+                ep = dict(number=number, titre='<script> & la clé', texte='Un conte <doux> & calme.', description='Une accroche courte.', audio=f'ep_{number}.wav', duration=1, language='fr-FR', pub_date='Wed, 09 Dec 2026 07:00:00 +0000')
                 (root / f'episodes/ep_{number}.json').write_text(json.dumps(ep))
             output = root / 'site'
             for _ in range(2):
@@ -36,6 +36,7 @@ class PodcastTests(unittest.TestCase):
             rss = ET.parse(output / 'feed.xml')
             items = rss.findall('./channel/item')
             self.assertEqual(len(items), 2)
+            self.assertEqual(items[0].find('description').text, 'Une accroche courte.')
             self.assertEqual(items[0].find(f'{{{ITUNES}}}episode').text, '3')
             self.assertEqual(rss.find(f'./channel/{{{ITUNES}}}owner/{{{ITUNES}}}email').text, 'contact@example.com')
             self.assertEqual(int(items[0].find('enclosure').get('length')), (output / 'episodes/ep_3.wav').stat().st_size)
@@ -76,7 +77,7 @@ class PodcastTests(unittest.TestCase):
         except ImportError:
             self.skipTest('Installer requirements.txt pour le contrat SDK.')
         from generate import generate_story
-        story = dict(titre='La cloche du courage', compagnon='aucun', objet='une cloche', problematique='demander de l’aide', texte='Un pas. ' * 200)
+        story = dict(titre='La cloche du courage', description='Une nouvelle quête au château.', compagnon='aucun', objet='une cloche', problematique='demander de l’aide', texte='Un pas. ' * 200)
         with patch.dict(os.environ, {'GEMINI_API_KEY': 'offline-test'}), patch.object(genai, 'Client') as client:
             request = client.return_value.__enter__.return_value.models.generate_content
             request.return_value = SimpleNamespace(text=json.dumps(story))

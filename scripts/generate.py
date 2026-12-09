@@ -50,8 +50,8 @@ def generate_story(number, episodes, language):
     if not key:
         raise ValueError('GEMINI_API_KEY manquante.')
     schema = {'type': 'OBJECT', 'properties': {
-        k: {'type': 'STRING'} for k in ('titre', 'compagnon', 'objet', 'problematique', 'texte')
-    }, 'required': ['titre', 'compagnon', 'objet', 'problematique', 'texte']}
+        k: {'type': 'STRING'} for k in ('titre', 'description', 'compagnon', 'objet', 'problematique', 'texte')
+    }, 'required': ['titre', 'description', 'compagnon', 'objet', 'problematique', 'texte']}
     brief = (ROOT / 'docs/univers.md').read_text(encoding='utf-8')
     dragon = 'Braise accompagne cette quête.' if number % 3 == 1 else 'Hector mène cette quête sans Braise.'
     prompt = f"""Écris en {language} l'épisode {number} du podcast « {TITLE} ».
@@ -61,7 +61,7 @@ def generate_story(number, episodes, language):
     Épisodes précédents : {json.dumps([{'titre': e['titre'], 'objet': e.get('objet'), 'problematique': e.get('problematique')} for e in episodes], ensure_ascii=False)}.
     Propose une quête inédite avec un objet concret et une difficulté quotidienne d'enfant.
     Le texte lu doit contenir 380 à 420 mots. Aucune didascalie ni titre dans le texte.
-    Retourne le titre court sans numéro, compagnon (Braise ou aucun), objet, problematique et texte.
+    Retourne le titre court sans numéro, une description accrocheuse de deux phrases sans dévoiler la fin, compagnon (Braise ou aucun), objet, problematique et texte.
     Hector est un chevalier humain, et son foyer un donjon de château."""
     with genai.Client(api_key=key, http_options=types.HttpOptions(timeout=180000)) as client:
         for attempt in range(3):
@@ -118,7 +118,7 @@ def build_site(root, output, url, email='', require_cover=False):
     for ep in episodes:
         audio = root / 'episodes' / ep['audio']
         item = ET.SubElement(channel, 'item')
-        for tag, value in {'title': f"Épisode {ep['number']} : {ep['titre']}", 'description': ep['texte'], 'pubDate': ep['pub_date'], 'guid': f"{url}/episodes/{ep['audio']}", 'link': f"{url}/#episode-{ep['number']}"}.items():
+        for tag, value in {'title': f"Épisode {ep['number']} : {ep['titre']}", 'description': ep.get('description') or ep['texte'], 'pubDate': ep['pub_date'], 'guid': f"{url}/episodes/{ep['audio']}", 'link': f"{url}/#episode-{ep['number']}"}.items():
             ET.SubElement(item, tag).text = value
         ET.SubElement(item, 'enclosure', url=f"{url}/episodes/{ep['audio']}", length=str(audio.stat().st_size), type='audio/mpeg' if audio.suffix == '.mp3' else 'audio/wav')
         ET.SubElement(item, f'{{{ITUNES}}}duration').text = str(ep['duration'])
