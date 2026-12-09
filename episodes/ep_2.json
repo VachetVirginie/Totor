@@ -14,8 +14,8 @@
   "audio": "ep_2.mp3",
   "duration": 124,
   "pub_date": "Wed, 09 Dec 2026 19:22:10 +0000",
-  "image": "ep_2.jpg",
+  "image": "ep_2-illustration.jpg",
   "image_title": "La clef dorée de la grande armoire",
-  "image_kind": "show-cover",
-  "image_cover_hash": "0d02e7c317f5d725186869add42b81f0c14a8e570eca7a26d4a33614c615e164"
+  "image_kind": "illustration",
+  "image_prompt": "docs/episodes/hector-episode-2-prompt.txt"
 }

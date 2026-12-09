@@ -15,8 +15,8 @@
   "audio": "ep_2.mp3",
   "duration": 153,
   "pub_date": "Wed, 09 Dec 2026 19:23:03 +0000",
-  "image": "ep_2.jpg",
+  "image": "ep_2-illustration.jpg",
   "image_title": "Amaterasu et le miroir rond",
-  "image_kind": "show-cover",
-  "image_cover_hash": "b41af65e66edb8063f8957dc31f3bbebede5919b913014e734caded2e15ff153"
+  "image_kind": "illustration",
+  "image_prompt": "docs/episodes/amaterasu-illustration-prompt.txt"
 }
