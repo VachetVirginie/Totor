@@ -3,10 +3,15 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Générer un nouveau conte ou republier les épisodes existants
+        description: Générer les histoires choisies ou republier les épisodes existants
         type: choice
         options: [generer, publier]
         default: generer
+      collection:
+        description: Les deux à la suite, les quêtes seules ou les mythes seuls
+        type: choice
+        options: [both, hector, mythes]
+        default: both
       langue:
         description: Langue du conte
         type: choice
@@ -20,12 +25,15 @@ on:
       langue:
         type: string
         default: Français
+      collection:
+        type: string
+        default: both
     secrets:
       GEMINI_API_KEY:
         required: false
   push:
     branches: [main]
-    paths: ['episodes/**', 'assets/**', 'docs/**', 'scripts/**', 'podcast.json', 'requirements*.txt', '.github/workflows/**']
+    paths: ['episodes/**', 'mythes/**', 'mythes.json', 'assets/**', 'docs/**', 'scripts/**', 'podcast.json', 'requirements*.txt', '.github/workflows/**']
   schedule:
     - cron: '0 7 * * 3'
 permissions:
@@ -37,7 +45,7 @@ jobs:
   build:
     if: github.event_name != 'schedule' || vars.ENABLE_SCHEDULE == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
@@ -54,6 +62,7 @@ jobs:
       - name: Installer les dépendances
         run: pip install -r requirements-audio.txt
       - name: Vérifier le code et les fichiers publics
+        id: tests
         run: |
           python scripts/check_secrets.py
           python -m unittest discover -s tests -v
@@ -62,7 +71,11 @@ jobs:
           if [ ! -f assets/jingle.mp3 ]; then
             python scripts/create_jingle.py
           fi
-      - name: Générer le nouvel épisode
+          if [ ! -f assets/jingle-mythes.mp3 ]; then
+            python scripts/create_jingle.py --collection mythes
+          fi
+      - name: Générer les histoires
+        id: generate
         if: github.event_name != 'push' && inputs.mode != 'publier'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -71,16 +84,17 @@ jobs:
           GEMINI_VOICE: ${{ vars.GEMINI_VOICE || 'Charon' }}
           PODCAST_EMAIL: ${{ vars.PODCAST_EMAIL }}
           LANGUE: ${{ inputs.langue || 'Français' }}
-        run: python scripts/generate.py
-      - name: Conserver les épisodes générés
-        if: github.event_name != 'push' && inputs.mode != 'publier'
+          COLLECTION: ${{ inputs.collection || 'both' }}
+        run: python scripts/generate.py --collection "$COLLECTION"
+      - name: Conserver les épisodes terminés même si le second a échoué
+        if: always() && !cancelled() && steps.tests.outcome == 'success' && steps.generate.outcome != 'skipped' && steps.generate.outcome != ''
         run: |
           git config user.name 'Hector Bot'
           git config user.email 'bot@users.noreply.github.com'
-          git add episodes assets/jingle.mp3
+          git add episodes mythes assets/jingle.mp3 assets/jingle-mythes.mp3
           python scripts/check_secrets.py --staged
           if ! git diff --cached --quiet; then
-            git commit -m 'Publier un nouvel épisode de Hector et Braise'
+            git commit -m 'Publier les histoires terminées des deux collections'
             git push origin HEAD:main
           fi
       - name: Construire le site et le flux RSS publics

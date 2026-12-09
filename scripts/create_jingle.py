@@ -1,6 +1,7 @@
 """Compose un motif instrumental original, localement, sans API musicale.
-Notes : sol, si, ré, mi, ré, si, la, sol ; timbre doux de boîte à musique.
+Deux motifs selon la collection : quêtes en sol, mythes en ré ; timbre doux de boîte à musique.
 """
+import argparse
 import array
 import io
 import math
@@ -12,9 +13,11 @@ import wave
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def compose(rate=44100, duration=10):
+def compose(rate=44100, duration=10, collection='hector'):
     events = [(0.20, 392), (0.95, 493.88), (1.70, 587.33), (2.55, 659.26),
               (3.40, 587.33), (4.40, 493.88), (5.50, 440), (6.80, 392)]
+    if collection == 'mythes':
+        events = [(0.15,293.665),(0.85,349.228),(1.60,440),(2.40,523.251),(3.30,440),(4.40,392),(5.50,349.228),(6.80,293.665)]
     signal = [0.0] * int(rate * duration)
     for onset, frequency in events:
         start = int(onset * rate)
@@ -45,13 +48,16 @@ def compose(rate=44100, duration=10):
 
 def main():
     import imageio_ffmpeg
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--collection', choices=('hector','mythes'), default='hector')
+    args = parser.parse_args()
     buffer = io.BytesIO()
     with wave.open(buffer, 'wb') as output:
         output.setnchannels(1)
         output.setsampwidth(2)
         output.setframerate(44100)
-        output.writeframes(compose())
-    destination = ROOT / 'assets/jingle.mp3'
+        output.writeframes(compose(collection=args.collection))
+    destination = ROOT / ('assets/jingle-mythes.mp3' if args.collection == 'mythes' else 'assets/jingle.mp3')
     destination.parent.mkdir(exist_ok=True)
     subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-v', 'error', '-y', '-i', 'pipe:0', '-b:a', '128k', str(destination)], input=buffer.getvalue(), check=True)
     print(f'Jingle original créé : {destination} — dix secondes, sans API.')

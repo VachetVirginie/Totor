@@ -1,0 +1,20 @@
+{
+  "titre": "Māui et le soleil pressé",
+  "description": "Dans un village au bord de la mer vivait Māui, le plus jeune de plusieurs frères. Dans les récits māoris de Nouvelle-Zélande, c’est un héros rusé. Ses frères étaient plus grands que lui, mais lorsqu’un problème semblait impossible à résoudre, Māui voulait toujours essayer.",
+  "texte": "Dans un village au bord de la mer vivait Māui, le plus jeune de plusieurs frères. Dans les récits māoris de Nouvelle-Zélande, c’est un héros rusé. Ses frères étaient plus grands que lui, mais lorsqu’un problème semblait impossible à résoudre, Māui voulait toujours essayer.\n\nAu village, chacun avait beaucoup à faire. Les grands pêchaient, réparaient les maisons et préparaient le repas. Les petits apprenaient à tresser et jouaient près de l’eau. Mais les journées étaient si courtes qu’ils devaient tout abandonner avant d’avoir terminé.\n\nLe soleil traversait le ciel à toute vitesse. Le matin, il dépassait la colline ; un instant plus tard, il avait déjà disparu derrière la mer. Un soir, Māui porta une bouchée à sa bouche… et ne vit plus son bol.\n\n« Encore ! dit-il. Je n’ai même pas fini de manger. » Son frère posa son panier à moitié vide. « Et moi, je n’ai pas eu le temps de pêcher assez longtemps. » Māui regarda le ciel noir. Il venait d’avoir une idée.\n\n« Nous allons parler au soleil. — Il est bien trop haut ! — Alors nous l’attendrons là où il se lève. » Les frères se regardèrent. Māui était petit, mais cette fois, il aurait besoin d’eux tous.\n\nPendant plusieurs soirs, ils tressèrent des cordes. Un brin par-dessus, un brin par-dessous. Quand une corde glissait, ils recommençaient ensemble. Puis ils partirent dans la nuit jusqu’à l’endroit où les premiers rayons sortaient de terre.\n\nChacun se cacha avec un bout de corde. Au matin, ils soulevèrent leurs grandes boucles autour des rayons. Le soleil, surpris, s’arrêta. « Pourquoi m’empêchez-vous de passer ? » demanda-t-il.\n\nMāui s’avança. « Nous avons besoin de ta lumière. Mais quand tu vas si vite, nous ne pouvons ni finir notre travail ni jouer ensemble. Regarde les paniers : ils sont encore vides quand tu te couches. »\n\nLe soleil regarda le village, loin derrière eux. Il n’avait jamais remarqué ces gens qui couraient toute la journée. « Si je ralentis, aurez-vous le temps ? — Essayons », proposa Māui.\n\nLes frères desserrèrent leurs cordes. Ce jour-là, le soleil monta lentement. Au village, on répara un filet entier. Les enfants finirent leur jeu. Et lorsque Māui s’assit pour dîner, il put voir son bol jusqu’à la dernière bouchée. Avant de rentrer, il salua le soleil : « À demain. Prends ton temps. »",
+  "language": "fr-FR",
+  "tradition": "māorie (Aotearoa Nouvelle-Zélande)",
+  "catalog_id": "maui-et-le-soleil",
+  "catalog_commit": "b7356ad7564f4247143c930029af901e8ad211e9",
+  "catalog_repo": "VachetVirginie/petits-mythes",
+  "collection": "mythes",
+  "batch_id": "local-a0748d46-3a80-4279-af00-78842bf1ac78",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "number": 1,
+  "audio": "ep_1.mp3",
+  "duration": 131,
+  "pub_date": "Wed, 09 Dec 2026 16:13:26 +0000",
+  "image": "ep_1.jpg",
+  "image_title": "Māui et le soleil pressé"
+}

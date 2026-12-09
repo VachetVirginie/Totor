@@ -65,7 +65,7 @@ Dépôt : https://github.com/VachetVirginie/Totor
 
 Dans **Actions → Générer et publier le podcast → Run workflow** :
 
-- Mode `generer` : écrit un conte inédit avec Gemini, le raconte avec Charon, ajoute le jingle, sauvegarde le MP3 et la transcription dans Git, reconstruit le site et le RSS, puis déploie GitHub Pages.
+- Mode `generer` : avec la collection `both`, crée d’abord une quête d’Hector puis un mythe, chacun avec son audio, son texte, son titre, sa description et sa carte visuelle. Les deux collections ont leur propre jingle, leur propre couverture, leurs pages et leur flux. Choisir `hector` ou `mythes` pour une seule collection.
 - Mode `publier` : republie les épisodes existants sans appel Gemini.
 
 Un push sur `main` republie aussi les épisodes existants sans générer de nouveau conte. Le workflow **Republier les épisodes existants** est un raccourci manuel vers le même processus. Le site et les clés locales ne sont jamais ajoutés à Git : `site/` est reconstruit sur la machine temporaire de GitHub.
@@ -75,20 +75,44 @@ Configuration du dépôt :
 - **Secret Actions** `GEMINI_API_KEY` : une seule clé, chiffrée avec la clé publique du dépôt. Aucun fichier ne doit contenir sa valeur.
 - **Variable Actions** `PODCAST_EMAIL` : adresse de contact choisie par le propriétaire pour la vérification Spotify. Elle apparaît publiquement dans le RSS ; choisir une adresse dédiée si nécessaire.
 - **Variables facultatives** `GEMINI_MODEL`, `GEMINI_TTS_MODEL`, `GEMINI_VOICE` : modèles et voix. Valeurs par défaut dans `.env.example`.
-- **Variable Actions** `ENABLE_SCHEDULE=true` : active la génération automatique du **mercredi à 07:00 UTC**, soit 08:00 à Paris en hiver et 09:00 en été. La passer à `false` arrête les futures générations programmées.
+- **Variable Actions** `ENABLE_SCHEDULE=false` : programmation désactivée pendant la validation des pilotes. La passer à `true` active la génération automatique du **mercredi à 07:00 UTC**, soit 08:00 à Paris en hiver et 09:00 en été. La passer à `false` arrête les futures générations programmées.
 - **Settings → Pages → Source : GitHub Actions**. Les règles de branche doivent autoriser le robot à écrire sur `main`.
 
 Une exécution programmée écrit et publie sans relecture préalable. GitHub peut retarder une exécution et désactive la programmation d'un dépôt public après soixante jours sans activité. Le Mac peut rester éteint. Les machines standard GitHub Actions sont gratuites pour les dépôts publics ; les autres ressources restent soumises aux limites GitHub.
 
-Un verrou commun empêche deux publications simultanées. Le flux conserve des URL audio stables et des identifiants d'épisode stables. La bible éditoriale est lue à chaque génération de texte ; Braise accompagne environ un épisode sur trois.
+Un verrou commun empêche deux publications simultanées. Les épisodes terminés sont sauvegardés même si la génération du second échoue ; relancer la même exécution GitHub réutilise son identifiant et évite de recréer la première histoire. Les brouillons et les narrations réussies sont également réutilisés localement. Le flux conserve des URL audio stables et des identifiants d'épisode stables. La bible éditoriale est lue à chaque génération de texte ; Braise accompagne environ un épisode sur trois.
 
 Le titre, la description et l'auteur publics sont centralisés dans **`podcast.json`**. La couverture est `assets/cover.jpg`. La référence maîtresse est `assets/hector-braise-reference.png`. Les caractéristiques visuelles des personnages et le prompt complet de couverture sont documentés dans `docs/personnages-prompt.md` et `docs/cover-prompt.txt`. Utiliser l'illustration existante comme référence pour les prochaines images : un prompt seul ne garantit pas une identité parfaitement identique.
+
+## Deux émissions distinctes
+
+- **Hector & Braise — Les quêtes du soir** : `podcast.json`, pages `hector-braise/`, épisodes du dépôt `episodes/`, flux historique inchangé `feed.xml`.
+- **Quand le monde rêvait** : `mythes.json`, pages `mythes/`, épisodes du dépôt `mythes/`, flux `mythes/feed.xml`.
+- Chaque récit a sa page `episode-N.html` au sein de sa collection.
+- Le titre, la description et l'image de chaque épisode sont sauvegardés dans `ep_N.json`, `ep_N.jpg` et une fiche `ep_N.md` lisible sur GitHub.
+- Les cartes d'épisode sont des créations graphiques locales (Pillow), cohérentes avec la palette de l'émission. Elles n'utilisent aucune API d'image payante et ne constituent pas une nouvelle scène illustrée par IA à chaque épisode.
+
+### Origine et choix des mythes
+
+Le catalogue est lu depuis `VachetVirginie/petits-mythes`, fichier `histoires.json`, à une révision Git identifiée. Ses textes français sont conservés sans réécriture Gemini. Un mythe jamais narré est choisi en priorité ; lorsque tous ont été utilisés, le moins récemment narré revient. Les nouveaux récits du catalogue sont prioritaires lors des prochaines sélections.
+
+Aucun lien de source n'est ajouté à la narration, à la page d'un mythe ou à sa description RSS. Seuls son identifiant de catalogue, sa tradition et la révision Git sont conservés dans les métadonnées techniques. Le dépôt d'origine n'est pas modifié.
+
+La voix des mythes utilise Charon comme conteur de récits traditionnels ; elle n'incarne pas Hector. Le jingle propre aux mythes est `assets/jingle-mythes.mp3`, la couverture `assets/cover-mythes.jpg` et le prompt complet `docs/cover-mythes-prompt.txt`.
+
+Pour le pilote demandé, sans lancer les deux collections :
+
+```sh
+.venv-podcast/bin/python scripts/generate.py --local --collection mythes
+```
+
+La génération des deux collections consomme deux synthèses vocales au lieu d'une ; les limites gratuites s'appliquent toujours et la facturation n'est pas activée par le code. Les erreurs serveur 500/502/503/504 sont réessayées au maximum trois fois, avec pauses de vingt puis quarante secondes. Un quota 429 n'entraîne pas de bascule vers une offre payante ni de boucle de requêtes.
 
 ## Relier Spotify une seule fois
 
 Dans Spotify for Creators, ajouter une émission hébergée ailleurs avec le flux public ci-dessus, puis terminer la vérification envoyée à l'adresse choisie dans le RSS. Une connexion et cette vérification initiale sont nécessaires : un push GitHub ne crée pas de compte Spotify.
 
-Une fois le flux accepté, Spotify peut récupérer automatiquement les nouveaux épisodes publiés. Le délai dépend de Spotify. Cette intégration utilise le RSS ; elle n'utilise ni mot de passe Spotify dans GitHub ni script qui téléverse chaque épisode à la main.
+Chaque émission doit être ajoutée et vérifiée séparément dans Spotify : `https://vachetvirginie.github.io/Totor/feed.xml` pour Hector, `https://vachetvirginie.github.io/Totor/mythes/feed.xml` pour Quand le monde rêvait. Une fois chaque flux accepté, Spotify peut récupérer automatiquement ses nouveaux épisodes publiés. Le délai dépend de Spotify. Cette intégration utilise le RSS ; elle n'utilise ni mot de passe Spotify dans GitHub ni script qui téléverse chaque épisode à la main.
 
 ## Protection des données
 

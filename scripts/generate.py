@@ -1,34 +1,25 @@
-"""Génération d'un épisode. --demo fonctionne sans réseau ni dépendance tierce."""
+"""Génération séquentielle des quêtes puis des mythes ; sites et flux indépendants."""
 import argparse
 import datetime as dt
-import html
+from email.utils import format_datetime
 import json
 import math
 import os
 from pathlib import Path
 import shutil
-
-from gemini_retry import gemini_call
-from audio import prepare_voice, resolve_voice, split_text, voice_and_mix
 import struct
 import tempfile
+import uuid
 import wave
-import xml.etree.ElementTree as ET
-from email.utils import format_datetime
 
-ROOT = Path(__file__).resolve().parents[1]
-PODCAST = json.loads((ROOT / 'podcast.json').read_text(encoding='utf-8'))
+from audio import prepare_voice, resolve_voice, split_text, voice_and_mix
+from gemini_retry import gemini_call
+from publishing import ROOT, PODCAST, MYTHS, SERIES, ITUNES, build_site, history
+from myths import load_catalog, myth_story
+from episode_images import create_card, ensure_episode_images
+
 TITLE = PODCAST['title']
-ITUNES = "http://www.itunes.com/dtds/podcast-1.0.dtd"
-ET.register_namespace('itunes', ITUNES)
 LANGUAGES = {'Français': 'fr-FR', 'Anglais': 'en-US', 'Espagnol': 'es-ES'}
-
-
-
-def history(root):
-    files = sorted((root / 'episodes').glob('ep_*.json'))
-    episodes = [json.loads(p.read_text(encoding='utf-8')) for p in files]
-    return sorted(episodes, key=lambda e: e['number'], reverse=True)
 
 
 def base_url():
@@ -88,136 +79,120 @@ def demo_audio(path):
         output.writeframes(b''.join(struct.pack('<h', int(1800 * math.sin(2 * math.pi * 440 * i / 16000))) for i in range(16000)))
 
 
-def build_site(root, output, url, email='', require_cover=False):
-    episodes = history(root)
-    output.mkdir(parents=True, exist_ok=True)
-    cover = root / 'assets/cover.jpg'
-    if require_cover:
-        if not cover.exists():
-            raise ValueError('Ajouter assets/cover.jpg avant la publication.')
-        from PIL import Image
-        with Image.open(cover) as image:
-            w, h = image.size
-            if image.format != 'JPEG' or w != h or not 1400 <= w <= 3000 or image.mode != 'RGB':
-                raise ValueError('Couverture requise : JPEG RGB carré de 1400 à 3000 pixels.')
-    rss = ET.Element('rss', version='2.0')
-    channel = ET.SubElement(rss, 'channel')
-    for tag, value in {'title': TITLE, 'link': url, 'language': 'fr', 'description': PODCAST['description']}.items():
-        ET.SubElement(channel, tag).text = value
-    ET.SubElement(channel, f'{{{ITUNES}}}author').text = PODCAST['author']
-    ET.SubElement(channel, f'{{{ITUNES}}}explicit').text = 'false'
-    if email:
-        owner = ET.SubElement(channel, f'{{{ITUNES}}}owner')
-        ET.SubElement(owner, f'{{{ITUNES}}}name').text = PODCAST['author']
-        ET.SubElement(owner, f'{{{ITUNES}}}email').text = email
-    if cover.exists():
-        ET.SubElement(channel, f'{{{ITUNES}}}image', href=f'{url}/assets/cover.jpg')
-    category = ET.SubElement(channel, f'{{{ITUNES}}}category', text='Kids & Family')
-    ET.SubElement(category, f'{{{ITUNES}}}category', text='Stories for Kids')
-    cards = []
-    esc = html.escape
-    for ep in episodes:
-        audio = root / 'episodes' / ep['audio']
-        item = ET.SubElement(channel, 'item')
-        for tag, value in {'title': f"Épisode {ep['number']} : {ep['titre']}", 'description': ep.get('description') or ep['texte'], 'pubDate': ep['pub_date'], 'guid': f"{url}/episodes/{ep['audio']}", 'link': f"{url}/#episode-{ep['number']}"}.items():
-            ET.SubElement(item, tag).text = value
-        ET.SubElement(item, 'enclosure', url=f"{url}/episodes/{ep['audio']}", length=str(audio.stat().st_size), type='audio/mpeg' if audio.suffix == '.mp3' else 'audio/wav')
-        ET.SubElement(item, f'{{{ITUNES}}}duration').text = str(ep['duration'])
-        ET.SubElement(item, f'{{{ITUNES}}}explicit').text = 'false'
-        ET.SubElement(item, f'{{{ITUNES}}}episode').text = str(ep['number'])
-        text = ''.join(f'<p>{esc(p)}</p>' for p in ep['texte'].split('\n') if p.strip())
-        cards.append(f'''<article id="episode-{ep['number']}" lang="{esc(ep['language'])}"><h2>{esc(ep['titre'])}</h2>
-        <p>Épisode {ep['number']}</p><audio controls preload="metadata" src="episodes/{esc(ep['audio'])}" aria-label="Écouter : {esc(ep['titre'])}"><a href="episodes/{esc(ep['audio'])}">Télécharger l’audio</a></audio>
-        <p><a href="episodes/{esc(ep['audio'])}">Télécharger cet épisode</a></p><details><summary>Lire la transcription</summary>{text}</details></article>''')
-    ET.indent(rss)
-    ET.ElementTree(rss).write(output / 'feed.xml', encoding='utf-8', xml_declaration=True)
-    artwork = '<img src="assets/cover.jpg" width="240" height="240" alt="">' if cover.exists() else ''
-    page = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(TITLE)}</title>
-    <link rel="alternate" type="application/rss+xml" title="Flux du podcast" href="feed.xml">
-    <style>body{{font:1.1rem/1.6 system-ui,sans-serif;background:#faf6ed;color:#26382d;max-width:48rem;margin:auto;padding:1.5rem}}a{{color:#245e42}}a:focus-visible,summary:focus-visible,audio:focus-visible{{outline:3px solid #7d370c;outline-offset:4px}}article{{border-top:1px solid #69786d;padding:1.5rem 0}}audio{{width:100%}}summary{{cursor:pointer}}img{{max-width:100%;height:auto}}</style></head>
-    <body><header>{artwork}<h1>{esc(TITLE)}</h1><p>Les quêtes du soir d’Hector, au château de Clairétoile.</p><a href="feed.xml">S’abonner au flux RSS</a></header>
-    <main aria-label="Épisodes">{''.join(cards) or '<p>Le premier conte arrive bientôt.</p>'}</main><footer><p>Histoires et voix générées avec des outils d’intelligence artificielle.</p></footer></body></html>'''
-    (output / 'index.html').write_text(page, encoding='utf-8')
-    (output / '.nojekyll').touch()
-    for folder in ('episodes', 'assets'):
-        target = output / folder
-        target.mkdir(exist_ok=True)
-        for source in (root / folder).iterdir():
-            if source.suffix in ('.mp3', '.wav', '.txt', '.jpg'):
-                shutil.copy2(source, target / source.name)
+def generate_episode(collection, language, batch_id):
+    series = SERIES[collection]
+    episodes = history(ROOT, collection)
+    previous = next((ep for ep in episodes if ep.get('batch_id') == batch_id), None)
+    if previous:
+        print(f"{series['meta']['title']} : épisode de ce lancement déjà sauvegardé, aucun appel répété.", flush=True)
+        return previous
+    if collection == 'mythes':
+        language = 'Français'
+    number = max((ep['number'] for ep in episodes), default=0) + 1
+    prepared = prepare_voice(language)
+    prepared['narration'] = collection
+    drafts = ROOT / '.drafts' / collection
+    drafts.mkdir(parents=True, exist_ok=True)
+    draft_path = drafts / f'ep_{number}.json'
+    legacy = ROOT / '.drafts' / f'ep_{number}.json'
+    if collection == 'hector' and not draft_path.exists() and legacy.exists():
+        draft_path = legacy
+    if draft_path.exists():
+        data = json.loads(draft_path.read_text(encoding='utf-8'))
+        if data.get('language') != LANGUAGES[language]:
+            raise ValueError('Le brouillon existant utilise une autre langue.')
+        print(f'Reprise du brouillon {collection}, épisode {number}.', flush=True)
+    elif collection == 'mythes':
+        print('Lecture du catalogue public des mythes…', flush=True)
+        catalog, commit = load_catalog()
+        data = myth_story(catalog, commit, episodes)
+    else:
+        print(f'Écriture de l’épisode {number} avec Gemini…', flush=True)
+        data = generate_story(number, episodes, language)
+    data.update(language=LANGUAGES[language], collection=collection, batch_id=batch_id)
+    draft_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+    print(f"{series['meta']['title']} : {data['titre']} — {len(data['texte'].split())} mots.", flush=True)
+    audio_name = f'ep_{number}.mp3'
+    target = ROOT / series['data']
+    target.mkdir(exist_ok=True)
+    jingle = ROOT / ('assets/jingle-mythes.mp3' if collection == 'mythes' else 'assets/jingle.mp3')
+    with tempfile.TemporaryDirectory() as temp:
+        audio = Path(temp) / audio_name
+        duration = voice_and_mix(data['texte'], audio, language, prepared=prepared, cache_dir=drafts, jingle_path=jingle)
+        data.update(tts_model=prepared['model'], voice=prepared['voice'], number=number, audio=audio_name,
+                    duration=duration, pub_date=format_datetime(dt.datetime.now(dt.timezone.utc)), image=f'ep_{number}.jpg', image_title=data['titre'])
+        image = Path(temp) / data['image']
+        create_card(data['titre'], number, collection, image)
+        shutil.copy2(audio, target / audio_name)
+        shutil.copy2(image, target / data['image'])
+    (target / f'ep_{number}.txt').write_text(data['texte'], encoding='utf-8')
+    (target / f'ep_{number}.json').write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+    ensure_episode_images(ROOT)
+    draft_path.unlink(missing_ok=True)
+    print(f'{collection} : épisode {number} sauvegardé avec son titre, sa description et son image.', flush=True)
+    return data
+
+
+def generate_collections(selection, language, batch_id):
+    collections = ('hector', 'mythes') if selection == 'both' else (selection,)
+    return [generate_episode(collection, language, batch_id) for collection in collections]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--collection', choices=('both', 'hector', 'mythes'), default='both')
     parser.add_argument('--demo', action='store_true')
     parser.add_argument('--build-only', action='store_true')
     parser.add_argument('--output', type=Path, default=ROOT / 'site')
-    parser.add_argument('--local', action='store_true', help='Génération locale sans couverture ni adresse publique.')
-    parser.add_argument('--voice-demo', action='store_true', help='Extrait parlé Gemini avec la clé de .env.')
+    parser.add_argument('--local', action='store_true')
+    parser.add_argument('--voice-demo', action='store_true')
     args = parser.parse_args()
-    env_path = ROOT / '.env'
-    if env_path.exists() and not args.demo:
+    if (ROOT / '.env').exists() and not args.demo:
         from dotenv import load_dotenv
-        load_dotenv(env_path, override=False)
-    url = 'https://example.invalid/atelier-objets-trouves' if args.demo or args.voice_demo or args.local else base_url()
+        load_dotenv(ROOT / '.env', override=False)
+    url = 'https://example.invalid/Totor' if args.demo or args.voice_demo or args.local else base_url()
     email = os.getenv('PODCAST_EMAIL', '').strip()
     if args.demo or args.voice_demo:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             (root / 'episodes').mkdir()
             (root / 'assets').mkdir()
-            text = "Toc, toc... Entre, petit voyageur. Je m'appelle Hector, le chevalier des petits courages. Bienvenue au château de Clairétoile. Ma maison se trouve dans le donjon, la grande tour au milieu du château. Près du coffre, mon ami Braise s'est endormi. C'est un dragon aux écailles cuivrées. Demain, nous partirons retrouver un objet égaré. Peut-être aiderons-nous un enfant à demander de l'aide. Pour ce soir, la lanterne se repose. Tu peux fermer les yeux. Bonne nuit."
+            text = "Toc, toc... Entre, petit voyageur. Je m'appelle Hector, le chevalier des petits courages. Bienvenue au château de Clairétoile. Mon ami Braise s'est endormi. Demain, une nouvelle quête nous attend. Bonne nuit."
+            filename = 'demo-gemini.mp3' if args.voice_demo else 'demo.wav'
             if args.voice_demo:
-                filename = 'demo-gemini.mp3'
                 duration = voice_and_mix(text, root / 'episodes' / filename, 'Français')
-                title = 'Écouter Hector — voix Gemini Charon'
             else:
-                filename = 'demo.wav'
                 demo_audio(root / 'episodes' / filename)
                 duration = 1
-                title = 'Démonstration technique — bip sonore'
-                text = 'Ceci est une démonstration technique sans voix générée.'
-            ep = dict(number=1, titre=title, texte=text, audio=filename, duration=duration, language='fr-FR', pub_date=format_datetime(dt.datetime.now(dt.timezone.utc)))
+            ep = dict(number=1, titre='Démonstration', texte=text, audio=filename, duration=duration,
+                      language='fr-FR', pub_date=format_datetime(dt.datetime.now(dt.timezone.utc)))
             (root / 'episodes/ep_1.json').write_text(json.dumps(ep), encoding='utf-8')
             build_site(root, args.output, url)
     else:
         language = os.getenv('LANGUE', 'Français')
         resolve_voice(language)
         if not email and not args.local:
-            raise ValueError('PODCAST_EMAIL est requis pour la vérification du flux par les plateformes.')
+            raise ValueError('PODCAST_EMAIL est requis pour la vérification des flux.')
         if not args.build_only and not os.getenv('GEMINI_API_KEY', '').strip():
             raise ValueError('Renseigner GEMINI_API_KEY dans .env avant la génération.')
-        # Vérifier les prérequis avant de consommer les API.
+        ensure_episode_images(ROOT)
         build_site(ROOT, args.output, url, email, require_cover=not args.local)
         if not args.build_only:
-            episodes = history(ROOT)
-            number = max((e['number'] for e in episodes), default=0) + 1
-            prepared = prepare_voice(language)
-            drafts = ROOT / '.drafts'
-            drafts.mkdir(exist_ok=True)
-            draft_path = drafts / f'ep_{number}.json'
-            if draft_path.exists():
-                data = json.loads(draft_path.read_text(encoding='utf-8'))
-                if data.get('language') != LANGUAGES[language]:
-                    raise ValueError('Le brouillon existant utilise une autre langue.')
-                print(f'Reprise du brouillon de l’épisode {number}.', flush=True)
+            batch_file = ROOT / '.drafts/current-batch.json'
+            batch_file.parent.mkdir(exist_ok=True)
+            run_id = os.getenv('GITHUB_RUN_ID', '')
+            if run_id:
+                batch_id = 'github-' + run_id
+            elif args.collection == 'both' and batch_file.exists():
+                batch_id = json.loads(batch_file.read_text())['id']
             else:
-                print(f'Écriture de l’épisode {number} avec Gemini…', flush=True)
-                data = generate_story(number, episodes, language)
-                data['language'] = LANGUAGES[language]
-                draft_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
-            print(f"Texte prêt : {data['titre']} — {len(data['texte'].split())} mots.", flush=True)
-            audio_name = f'ep_{number}.mp3'
-            with tempfile.TemporaryDirectory() as temp:
-                audio = Path(temp) / audio_name
-                duration = voice_and_mix(data['texte'], audio, language, prepared=prepared, cache_dir=drafts)
-                data.update(tts_model=prepared['model'], voice=prepared['voice'], number=number, audio=audio_name, duration=duration, language=LANGUAGES[language], pub_date=format_datetime(dt.datetime.now(dt.timezone.utc)))
-                shutil.copy2(audio, ROOT / 'episodes' / audio_name)
-            (ROOT / f'episodes/ep_{number}.txt').write_text(data['texte'], encoding='utf-8')
-            (ROOT / f'episodes/ep_{number}.json').write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+                batch_id = 'local-' + str(uuid.uuid4())
+            if args.collection == 'both' and not run_id:
+                batch_file.write_text(json.dumps({'id': batch_id}))
+            generate_collections(args.collection, language, batch_id)
+            if args.collection == 'both' and not run_id:
+                batch_file.unlink(missing_ok=True)
             build_site(ROOT, args.output, url, email, require_cover=not args.local)
-            draft_path.unlink(missing_ok=True)
-            print(f'Épisode {number} généré. Écouter et relire avant publication.')
     print(f'Site créé dans {args.output}')
 
 

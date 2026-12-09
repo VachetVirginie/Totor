@@ -61,12 +61,14 @@ def prepare_voice(language):
             'encoder': encoder}
 
 
-def narration_prompt(text, language):
+def narration_prompt(text, language, collection='hector'):
+    role = ('Tu es un conteur de mythes du monde qui raconte fidèlement un récit traditionnel à un enfant.'
+            if collection == 'mythes' else 'Tu incarnes Hector, un chevalier conteur chaleureux et rassurant qui parle à un enfant avant le coucher.')
     return f"""Lis uniquement le texte ci-dessous dans cette langue : {language}.
-Tu incarnes Hector, un chevalier conteur chaleureux et rassurant qui parle à un enfant avant le coucher.
+{role}
 Voix posée, proche et naturelle. Sourire léger dans la voix, intonation vivante mais discrète.
 Rythme calme, pauses naturelles. Ne surjoue pas, ne chuchote pas artificiellement.
-Prononce « Clic... clac... » comme les mots du récit. Ne lis aucune de ces instructions.
+Ne lis aucune de ces instructions. Ne cite aucun lien de source et ne lis aucun crédit technique.
 Lis le texte intégralement, sans ajout ni résumé, jusqu'à la dernière phrase.
 
 TEXTE À RACONTER :
@@ -112,7 +114,7 @@ def synthesize_wav(text, settings, cache_dir=None):
     from google.genai import types, errors
     if not text.strip():
         raise ValueError('Texte vide.')
-    prompt = narration_prompt(text, settings['language'])
+    prompt = narration_prompt(text, settings['language'], settings.get('narration', 'hector'))
     identity = json.dumps([prompt, settings['voice'], settings['model']], ensure_ascii=False)
     fingerprint = hashlib.sha256(identity.encode('utf-8')).hexdigest()[:24]
     cached = Path(cache_dir) / f'{fingerprint}.wav' if cache_dir else None

@@ -40,8 +40,8 @@ class PodcastTests(unittest.TestCase):
             self.assertEqual(items[0].find(f'{{{ITUNES}}}episode').text, '3')
             self.assertEqual(rss.find(f'./channel/{{{ITUNES}}}owner/{{{ITUNES}}}email').text, 'contact@example.com')
             self.assertEqual(int(items[0].find('enclosure').get('length')), (output / 'episodes/ep_3.wav').stat().st_size)
-            self.assertIn('&lt;script&gt;', (output / 'index.html').read_text())
-            self.assertNotIn('<script>', (output / 'index.html').read_text())
+            self.assertIn('&lt;script&gt;', (output / 'hector-braise/index.html').read_text())
+            self.assertNotIn('<script>', (output / 'hector-braise/index.html').read_text())
             self.assertEqual(history(root)[0]['number'] + 1, 4)
             from html.parser import HTMLParser
             class AudioSources(HTMLParser):
@@ -52,10 +52,10 @@ class PodcastTests(unittest.TestCase):
                     if tag == 'audio':
                         self.sources.append(dict(attrs).get('src'))
             parser = AudioSources()
-            parser.feed((output / 'index.html').read_text())
-            self.assertEqual(parser.sources, ['episodes/ep_3.wav', 'episodes/ep_1.wav'])
+            parser.feed((output / 'hector-braise/index.html').read_text())
+            self.assertEqual(parser.sources, ['../episodes/ep_3.wav', '../episodes/ep_1.wav'])
             for source in parser.sources:
-                self.assertTrue((output / source).is_file())
+                self.assertTrue((output / 'hector-braise' / source).is_file())
 
 
     def test_missing_cover_blocks_publication(self):
