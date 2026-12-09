@@ -118,10 +118,10 @@ def build_collection(root, output, url, email, key, require_cover):
         audio_relative = f'../{series["audio"]}/{ep["audio"]}'
         tradition = f'<p class="meta">Tradition {esc(ep["tradition"])}.</p>' if ep.get('tradition') else ''
         transcription = ''.join(f'<p>{esc(p)}</p>' for p in ep['texte'].split('\n') if p.strip())
-        cards.append(f'''<article id="episode-{ep['number']}" lang="{esc(ep['language'])}"><h2><a href="episode-{ep['number']}.html">{esc(ep['titre'])}</a></h2><p>Épisode {ep['number']}</p>{image_html}{tradition}{audio_html(ep, audio_relative)}<details><summary>Lire la transcription</summary>{transcription}</details></article>''')
+        cards.append(f'''<article id="episode-{ep['number']}" lang="{esc(ep['language'])}"><h2><a href="episode-{ep['number']}.html">{esc(ep['titre'])}</a></h2><p>Épisode {ep['number']}</p>{image_html}<p class="episode-description">{esc(ep.get('description', ''))}</p>{tradition}{audio_html(ep, audio_relative)}<details><summary>Lire la transcription</summary>{transcription}</details></article>''')
         body = f'''<article lang="{esc(ep['language'])}"><h1>{esc(ep['titre'])}</h1>{image_html}<p>{esc(ep.get('description', ''))}</p>{tradition}{audio_html(ep, audio_relative)}<section aria-labelledby="transcription"><h2 id="transcription">Transcription</h2>{transcription}</section></article><p><a href="index.html">Tous les épisodes de cette collection</a></p>'''
         (page_folder / f'episode-{ep["number"]}.html').write_text(layout(ep['titre'], body, '../'), encoding='utf-8')
-    body = f'''{cover_html(root, series, '../')}<h1>{esc(meta['title'])}</h1><p>{esc(series['intro'])}</p><p><a href="../{series['feed']}">S’abonner au flux RSS de cette collection</a></p>{''.join(cards) or '<p>Le premier épisode arrive bientôt.</p>'}'''
+    body = f'''{cover_html(root, series, '../')}<h1>{esc(meta['title'])}</h1><p>{esc(meta['description'])}</p><p><a href="../{series['feed']}">S’abonner au flux RSS de cette collection</a></p>{''.join(cards) or '<p>Le premier épisode arrive bientôt.</p>'}'''
     (page_folder / 'index.html').write_text(layout(meta['title'], body, '../', key), encoding='utf-8')
     ET.indent(rss)
     ET.ElementTree(rss).write(output / series['feed'], encoding='utf-8', xml_declaration=True)
@@ -143,7 +143,11 @@ def build_site(root, output, url, email='', require_cover=False):
     summaries = []
     for key, series in SERIES.items():
         episodes = build_collection(root, output, url, email, key, require_cover)
-        latest = f'<p>Dernier épisode : <a href="{series["page"]}/episode-{episodes[0]["number"]}.html">{esc(episodes[0]["titre"])}</a></p>' if episodes else '<p>Premier épisode à venir.</p>'
-        summaries.append(f'''<section class="collection"><h2><a href="{series['page']}/index.html">{esc(series['meta']['title'])}</a></h2>{cover_html(root, series, '')}<p>{esc(series['intro'])}</p>{latest}<p><a href="{series['page']}/index.html">Écouter les histoires</a> · <a href="{series['feed']}">Flux RSS</a></p></section>''')
+        latest = '<p>Premier épisode à venir.</p>'
+        if episodes:
+            episode = episodes[0]
+            thumbnail = f'<img src="{series["audio"]}/{episode["image"]}" width="200" height="200" alt="">' if episode.get('image') else ''
+            latest = f'<article><p class="meta">Dernier épisode</p><h3><a href="{series["page"]}/episode-{episode["number"]}.html">{esc(episode["titre"])}</a></h3>{thumbnail}<p class="episode-description">{esc(episode.get("description", ""))}</p></article>'
+        summaries.append(f'''<section class="collection"><h2><a href="{series['page']}/index.html">{esc(series['meta']['title'])}</a></h2>{cover_html(root, series, '')}<p>{esc(series['meta']['description'])}</p>{latest}<p><a href="{series['page']}/index.html">Écouter les histoires</a> · <a href="{series['feed']}">Flux RSS</a></p></section>''')
     (output / 'index.html').write_text(layout('Les histoires du soir', '<h1>Les histoires du soir</h1><p>Deux collections pour explorer, rêver et grandir à son rythme.</p>' + ''.join(summaries)), encoding='utf-8')
     (output / '.nojekyll').touch()

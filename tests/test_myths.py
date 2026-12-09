@@ -65,6 +65,8 @@ class MythsTests(unittest.TestCase):
             self.assertEqual(myth.find('./channel/item/guid').text,'https://example.com/Totor/mythes/episodes/ep_1.wav')
             self.assertTrue((output/'hector-braise/episode-1.html').exists())
             self.assertTrue((output/'mythes/episode-1.html').exists())
+            self.assertIn('Une aventure.',(output/'mythes/index.html').read_text())
+            self.assertIn('Une aventure.',(output/'index.html').read_text())
             self.assertNotIn('example.org/source-privee',(output/'mythes/episode-1.html').read_text())
             self.assertNotIn('example.org/source-privee',(output/'mythes/feed.xml').read_text())
 
