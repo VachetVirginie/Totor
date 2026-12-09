@@ -78,11 +78,12 @@ class PodcastTests(unittest.TestCase):
             self.skipTest('Installer requirements.txt pour le contrat SDK.')
         from generate import generate_story
         story = dict(titre='La cloche du courage', description='Une nouvelle quête au château.', compagnon='aucun', objet='une cloche', problematique='demander de l’aide', texte='Un pas. ' * 200)
-        with patch.dict(os.environ, {'GEMINI_API_KEY': 'offline-test'}), patch.object(genai, 'Client') as client:
+        with patch.dict(os.environ, {'GEMINI_API_KEY': 'offline-test', 'GEMINI_MODEL': ''}), patch.object(genai, 'Client') as client:
             request = client.return_value.__enter__.return_value.models.generate_content
             request.return_value = SimpleNamespace(text=json.dumps(story))
             result = generate_story(2, [], 'Français')
             prompt = request.call_args.kwargs['contents']
+            self.assertEqual(request.call_args.kwargs['model'], 'gemini-3.5-flash-lite')
             self.assertEqual(result['titre'], story['titre'])
             self.assertIn('chevalier humain', prompt)
             self.assertIn('château de Clairétoile', prompt)

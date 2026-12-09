@@ -66,7 +66,7 @@ def generate_story(number, episodes, language):
     with genai.Client(api_key=key, http_options=types.HttpOptions(timeout=180000)) as client:
         for attempt in range(3):
             response = client.models.generate_content(
-                model=os.getenv('GEMINI_MODEL', 'gemini-2.5-flash'), contents=prompt,
+                model=os.getenv('GEMINI_MODEL', '').strip() or 'gemini-3.5-flash-lite', contents=prompt,
                 config=types.GenerateContentConfig(response_mime_type='application/json', response_schema=schema),
             )
             data = json.loads(response.text or '{}')

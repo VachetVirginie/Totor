@@ -16,7 +16,7 @@ Renseigner `.env`, qui reste exclu de Git et chargé automatiquement :
 
 ```dotenv
 GEMINI_API_KEY=TA_CLE_PRIVEE
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 GEMINI_TTS_MODEL=gemini-2.5-flash-preview-tts
 GEMINI_VOICE=Charon
 ```
