@@ -75,7 +75,7 @@ Configuration du dépôt :
 - **Secret Actions** `GEMINI_API_KEY` : une seule clé, chiffrée avec la clé publique du dépôt. Aucun fichier ne doit contenir sa valeur.
 - **Variable Actions** `PODCAST_EMAIL` : adresse de contact choisie par le propriétaire pour la vérification Spotify. Elle apparaît publiquement dans le RSS ; choisir une adresse dédiée si nécessaire.
 - **Variables facultatives** `GEMINI_MODEL`, `GEMINI_TTS_MODEL`, `GEMINI_VOICE` : modèles et voix. Valeurs par défaut dans `.env.example`.
-- **Variable Actions** `ENABLE_SCHEDULE=false` : programmation désactivée pendant la validation des pilotes. La passer à `true` active la génération automatique du **mercredi à 07:00 UTC**, soit 08:00 à Paris en hiver et 09:00 en été. La passer à `false` arrête les futures générations programmées.
+- **Variable Actions** `ENABLE_SCHEDULE=true` : active la génération automatique du **mercredi à 07:00 UTC**, soit 08:00 à Paris en hiver et 09:00 en été. La passer à `false` arrête les futures générations programmées.
 - **Settings → Pages → Source : GitHub Actions**. Les règles de branche doivent autoriser le robot à écrire sur `main`.
 
 Une exécution programmée écrit et publie sans relecture préalable. GitHub peut retarder une exécution et désactive la programmation d'un dépôt public après soixante jours sans activité. Le Mac peut rester éteint. Les machines standard GitHub Actions sont gratuites pour les dépôts publics ; les autres ressources restent soumises aux limites GitHub.
@@ -90,7 +90,7 @@ Le titre, la description et l'auteur publics sont centralisés dans **`podcast.j
 - **Quand le monde rêvait** : `mythes.json`, pages `mythes/`, épisodes du dépôt `mythes/`, flux `mythes/feed.xml`.
 - Chaque récit a sa page `episode-N.html` au sein de sa collection.
 - Le titre, la description et l'image de chaque épisode sont sauvegardés dans `ep_N.json`, `ep_N.jpg` et une fiche `ep_N.md` lisible sur GitHub.
-- Les cartes d'épisode sont des créations graphiques locales (Pillow), cohérentes avec la palette de l'émission. Elles n'utilisent aucune API d'image payante et ne constituent pas une nouvelle scène illustrée par IA à chaque épisode.
+- Les miniatures automatiques reprennent la couverture illustrée de chaque émission dans un fichier propre à chaque épisode, sans appel à une API d’image. Une illustration personnalisée (`image_kind: illustration`) est conservée et ne sera pas remplacée à la reconstruction. Le pilote de Māui possède sa propre illustration.
 
 ### Origine et choix des mythes
 

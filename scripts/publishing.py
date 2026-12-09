@@ -105,7 +105,7 @@ def build_collection(root, output, url, email, key, require_cover):
         shutil.copy2(audio, audio_folder / ep['audio'])
         image_html = ''
         if ep.get('image'):
-            if not re.fullmatch(r'ep_[0-9]+\.jpg', ep['image']):
+            if not re.fullmatch(r'ep_[0-9]+(?:-[a-z0-9-]+)?\.jpg', ep['image']):
                 raise ValueError('Nom d’image d’épisode invalide.')
             image = root / series['data'] / ep['image']
             shutil.copy2(image, audio_folder / image.name)
@@ -119,7 +119,7 @@ def build_collection(root, output, url, email, key, require_cover):
         tradition = f'<p class="meta">Tradition {esc(ep["tradition"])}.</p>' if ep.get('tradition') else ''
         transcription = ''.join(f'<p>{esc(p)}</p>' for p in ep['texte'].split('\n') if p.strip())
         cards.append(f'''<article id="episode-{ep['number']}" lang="{esc(ep['language'])}"><h2><a href="episode-{ep['number']}.html">{esc(ep['titre'])}</a></h2><p>Épisode {ep['number']}</p>{image_html}<p class="episode-description">{esc(ep.get('description', ''))}</p>{tradition}{audio_html(ep, audio_relative)}<details><summary>Lire la transcription</summary>{transcription}</details></article>''')
-        body = f'''<article lang="{esc(ep['language'])}"><h1>{esc(ep['titre'])}</h1>{image_html}<p>{esc(ep.get('description', ''))}</p>{tradition}{audio_html(ep, audio_relative)}<section aria-labelledby="transcription"><h2 id="transcription">Transcription</h2>{transcription}</section></article><p><a href="index.html">Tous les épisodes de cette collection</a></p>'''
+        body = f'''<article lang="{esc(ep['language'])}"><h1>{esc(ep['titre'])}</h1>{image_html}<p>{esc(ep.get('description', ''))}</p>{tradition}{audio_html(ep, audio_relative)}<aside aria-labelledby="emission"><h2 id="emission">À propos de l’émission</h2><p><strong>{esc(meta['title'])}</strong></p><p>{esc(meta['description'])}</p></aside><section aria-labelledby="transcription"><h2 id="transcription">Transcription</h2>{transcription}</section></article><p><a href="index.html">Tous les épisodes de cette collection</a></p>'''
         (page_folder / f'episode-{ep["number"]}.html').write_text(layout(ep['titre'], body, '../'), encoding='utf-8')
     body = f'''{cover_html(root, series, '../')}<h1>{esc(meta['title'])}</h1><p>{esc(meta['description'])}</p><p><a href="../{series['feed']}">S’abonner au flux RSS de cette collection</a></p>{''.join(cards) or '<p>Le premier épisode arrive bientôt.</p>'}'''
     (page_folder / 'index.html').write_text(layout(meta['title'], body, '../', key), encoding='utf-8')

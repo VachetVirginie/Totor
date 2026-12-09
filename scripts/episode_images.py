@@ -1,5 +1,7 @@
 """Cartes graphiques d'épisode créées localement, sans API d'image."""
 import json
+import hashlib
+import shutil
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -25,7 +27,14 @@ def lines_for(text, face, width):
     return lines + [line]
 
 
-def create_card(title, number, collection, destination):
+def create_card(title, number, collection, destination, cover=None):
+    if cover is None:
+        cover = Path(__file__).resolve().parents[1] / ('assets/cover-mythes.jpg' if collection == 'mythes' else 'assets/cover.jpg')
+    if Path(cover).is_file():
+        destination = Path(destination)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(cover, destination)
+        return
     myths = collection == 'mythes'
     image = Image.new('RGB', (1600, 1600), '#123f43' if myths else '#15283e')
     draw = ImageDraw.Draw(image)
@@ -71,11 +80,21 @@ def ensure_episode_images(root):
     from publishing import SERIES, history
     root=Path(root)
     for collection,series in SERIES.items():
+        cover=root/series['cover']
+        fingerprint=hashlib.sha256(cover.read_bytes()).hexdigest() if cover.exists() else ''
         for episode in history(root,collection):
-            filename=f"ep_{episode['number']}.jpg"
+            filename=episode.get('image', f"ep_{episode['number']}.jpg")
+            if not __import__('re').fullmatch(r'ep_[0-9]+(?:-[a-z0-9-]+)?\.jpg', filename):
+                raise ValueError('Nom de miniature invalide.')
             destination=root/series['data']/filename
-            if not destination.exists() or episode.get('image_title') != episode['titre']:
-                create_card(episode['titre'],episode['number'],collection,destination)
+            if episode.get('image_kind') == 'illustration':
+                if not destination.exists():
+                    raise ValueError('La miniature illustrée enregistrée est absente.')
+            else:
+                if not destination.exists() or episode.get('image_kind') != 'show-cover' or episode.get('image_cover_hash') != fingerprint:
+                    create_card(episode['titre'],episode['number'],collection,destination,cover=cover)
+                episode['image_kind']='show-cover' if cover.exists() else 'generated-card'
+                episode['image_cover_hash']=fingerprint
             episode['image']=filename
             episode['image_title']=episode['titre']
             episode['collection']=collection
@@ -86,5 +105,5 @@ def ensure_episode_images(root):
 
 def write_episode_summary(folder, episode):
     title=episode['titre'].replace('\n',' ')
-    text=f"# {title}\n\n{episode['description']}\n\n![Carte de l’épisode]({episode['image']})\n\n[Écouter le MP3]({episode['audio']}) · [Lire la transcription](ep_{episode['number']}.txt)\n"
+    text=f"# {title}\n\n{episode['description']}\n\n![Miniature de l’épisode]({episode['image']})\n\n[Écouter le MP3]({episode['audio']}) · [Lire la transcription](ep_{episode['number']}.txt)\n"
     (Path(folder)/f"ep_{episode['number']}.md").write_text(text,encoding='utf-8')
