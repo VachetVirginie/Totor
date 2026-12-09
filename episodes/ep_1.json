@@ -1,0 +1,15 @@
+{
+  "titre": "La porte des petits courages",
+  "compagnon": "Braise",
+  "objet": "un ruban jaune",
+  "problematique": "Oser demander de l’aide",
+  "texte": "Toc, toc... Entre, petit voyageur.\nJe m'appelle Hector, le chevalier des petits courages.\nCe soir, je t'attendais près de la fenêtre.\nRegarde les lumières du château de Clairétoile.\nElles brillent comme des miettes de soleil.\n\nMa maison se trouve ici, dans le donjon.\nC'est la grande tour, tout au milieu du château.\nUn escalier en colimaçon conduit à ma porte.\nÀ l'intérieur, il y a un tapis moelleux.\nDes cartes couvrent les murs.\nEt ce coffre garde les objets retrouvés pendant mes quêtes.\nChaque objet nous rappelle une aventure et un enfant rencontré.\n\nUn petit ronflement monte derrière mon fauteuil.\nVoici Braise, mon dragon et mon ami.\nSes écailles ressemblent à des pièces de cuivre.\nCe soir, sa queue dépasse de sa couverture.\nParfois, il m'accompagne sur les chemins du royaume.\nParfois, il préfère surveiller les biscuits.\nJe crois que cette mission lui plaît beaucoup.\n\nMais écoute. Quelqu'un frappe doucement.\nSur le seuil, une petite fille serre son manteau.\nElle s'appelle Lina.\nSon ruban jaune s'est envolé dans le verger.\nSa grand-mère le lui avait offert.\n\n« J'ai cherché toute seule », murmure Lina.\n« Je n'osais pas demander de l'aide. »\nJe m'accroupis pour mieux l'écouter.\n« Tu peux me raconter. Nous prendrons notre temps. »\n\nNous descendons ensemble, une lanterne à la main.\nBraise trottine derrière nous en repliant ses grandes ailes.\nDans le verger, les feuilles chuchotent sous nos pas.\nLina montre un pommier, puis baisse les yeux.\nAu bout d'une branche basse, quelque chose brille.\nLe ruban jaune danse dans le vent.\n\n« Je n'arrive pas à l'attraper », dit Lina.\nSes doigts froissent encore le bord de son manteau.\n« Veux-tu un coup de main ? »\nElle hésite. Puis elle relève la tête.\n« Oui, Hector. J'ai besoin d'aide. »\n\nJe décroche doucement le ruban.\nBraise le rattrape avant qu'il touche la terre.\nLina rit en le voyant posé sur son museau.\nSa voix tremble encore un peu.\nMais elle a trouvé les mots dont elle avait besoin.\n\nNous rentrons au château sous les premières étoiles.\nLe ruban est maintenant bien noué à son poignet.\nDemain, d'autres chemins nous attendront.\nUn objet égaré. Une question. Un petit courage à découvrir.\n\nPour ce soir, la lanterne se repose près du coffre.\nBraise s'est rendormi.\nTu peux fermer les yeux, petit voyageur.\nIl est temps de te reposer, toi aussi.\nBonne nuit.",
+  "language": "fr-FR",
+  "authoring": "Pilote éditorial présentant le chevalier Hector et le château de Clairétoile",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "number": 1,
+  "audio": "ep_1.mp3",
+  "duration": 178,
+  "pub_date": "Wed, 09 Dec 2026 15:25:33 +0000"
+}

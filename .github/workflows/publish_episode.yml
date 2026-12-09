@@ -1,0 +1,108 @@
+name: Générer et publier le podcast
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Générer un nouveau conte ou republier les épisodes existants
+        type: choice
+        options: [generer, publier]
+        default: generer
+      langue:
+        description: Langue du conte
+        type: choice
+        options: [Français, Anglais, Espagnol]
+        default: Français
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        default: publier
+      langue:
+        type: string
+        default: Français
+    secrets:
+      GEMINI_API_KEY:
+        required: false
+  push:
+    branches: [main]
+    paths: ['episodes/**', 'assets/**', 'docs/**', 'scripts/**', 'podcast.json', 'requirements*.txt', '.github/workflows/**']
+  schedule:
+    - cron: '0 7 * * 3'
+permissions:
+  contents: read
+concurrency:
+  group: podcast-production
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event_name != 'schedule' || vars.ENABLE_SCHEDULE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-audio.txt
+      - name: Installer les dépendances
+        run: pip install -r requirements-audio.txt
+      - name: Vérifier le code et les fichiers publics
+        run: |
+          python scripts/check_secrets.py
+          python -m unittest discover -s tests -v
+      - name: Créer le jingle si nécessaire
+        run: |
+          if [ ! -f assets/jingle.mp3 ]; then
+            python scripts/create_jingle.py
+          fi
+      - name: Générer le nouvel épisode
+        if: github.event_name != 'push' && inputs.mode != 'publier'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL || 'gemini-2.5-flash-preview-tts' }}
+          GEMINI_VOICE: ${{ vars.GEMINI_VOICE || 'Charon' }}
+          PODCAST_EMAIL: ${{ vars.PODCAST_EMAIL }}
+          LANGUE: ${{ inputs.langue || 'Français' }}
+        run: python scripts/generate.py
+      - name: Conserver les épisodes générés
+        if: github.event_name != 'push' && inputs.mode != 'publier'
+        run: |
+          git config user.name 'Hector Bot'
+          git config user.email 'bot@users.noreply.github.com'
+          git add episodes assets/jingle.mp3
+          python scripts/check_secrets.py --staged
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publier un nouvel épisode de Hector et Braise'
+            git push origin HEAD:main
+          fi
+      - name: Construire le site et le flux RSS publics
+        env:
+          PODCAST_EMAIL: ${{ vars.PODCAST_EMAIL }}
+        run: python scripts/generate.py --build-only
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Résumer le résultat
+        run: |
+          echo 'Site et RSS prêts. Les nouveaux épisodes sont récupérés par Spotify après inscription initiale du flux.' >> "$GITHUB_STEP_SUMMARY"
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
+        id: deployment

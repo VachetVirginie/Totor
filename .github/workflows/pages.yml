@@ -1,0 +1,13 @@
+name: Republier les épisodes existants
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    uses: ./.github/workflows/publish_episode.yml
+    with:
+      mode: publier
+    secrets: inherit
