@@ -45,6 +45,8 @@ class MythsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
             (root/'assets').mkdir()
+            (root/'assets/jingle.mp3').write_bytes(b'quest-jingle')
+            (root/'assets/jingle-mythes.mp3').write_bytes(b'myth-jingle')
             for folder,title in [('episodes','Une quête'),('mythes','Un mythe')]:
                 target=root/folder;target.mkdir()
                 demo_audio(target/'ep_1.wav')
@@ -52,6 +54,8 @@ class MythsTests(unittest.TestCase):
                 (target/'ep_1.json').write_text(json.dumps(ep))
             output=root/'site'
             build_site(root,output,'https://example.com/Totor','owner@example.com')
+            self.assertEqual((output/'assets/jingle-mythes.mp3').read_bytes(),b'myth-jingle')
+            self.assertEqual((output/'assets/jingle.mp3').read_bytes(),b'quest-jingle')
             quest=ET.parse(output/'feed.xml');myth=ET.parse(output/'mythes/feed.xml')
             self.assertEqual(len(quest.findall('./channel/item')),1)
             self.assertEqual(len(myth.findall('./channel/item')),1)

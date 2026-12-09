@@ -136,9 +136,10 @@ def build_site(root, output, url, email='', require_cover=False):
         path = root / series['cover']
         if path.exists():
             shutil.copy2(path, output / series['cover'])
-    jingle = root / 'assets/jingle.mp3'
-    if jingle.exists():
-        shutil.copy2(jingle, output / 'assets/jingle.mp3')
+    for filename in ('jingle.mp3', 'jingle-mythes.mp3'):
+        jingle = root / 'assets' / filename
+        if jingle.exists():
+            shutil.copy2(jingle, output / 'assets' / filename)
     summaries = []
     for key, series in SERIES.items():
         episodes = build_collection(root, output, url, email, key, require_cover)
