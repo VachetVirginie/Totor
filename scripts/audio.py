@@ -12,6 +12,8 @@ import subprocess
 import wave
 import warnings
 
+from gemini_retry import gemini_call
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TTS_MODEL = 'gemini-2.5-flash-preview-tts'
 LANGUAGES = {'Français': 'fr-FR', 'Anglais': 'en-US', 'Espagnol': 'es-ES'}
@@ -124,12 +126,12 @@ def synthesize_wav(text, settings, cache_dir=None):
     try:
         with genai.Client(api_key=key, http_options=types.HttpOptions(
                 timeout=600000, retry_options=types.HttpRetryOptions(attempts=1))) as client:
-            response = client.models.generate_content(
+            response = gemini_call(lambda: client.models.generate_content(
                 model=settings['model'], contents=prompt,
                 config=types.GenerateContentConfig(response_modalities=['AUDIO'], max_output_tokens=16000,
                     speech_config=types.SpeechConfig(voice_config=types.VoiceConfig(
                         prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=settings['voice'])))),
-            )
+            ), 'Narration Gemini')
     except errors.APIError as exc:
         raise RuntimeError(f"Génération vocale refusée : {str(exc).replace(key, '[clé masquée]')}") from None
     candidates = response.candidates or []

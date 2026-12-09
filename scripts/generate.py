@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shutil
 
+from gemini_retry import gemini_call
 from audio import prepare_voice, resolve_voice, split_text, voice_and_mix
 import struct
 import tempfile
@@ -63,12 +64,12 @@ def generate_story(number, episodes, language):
     Le texte lu doit contenir 380 à 420 mots. Aucune didascalie ni titre dans le texte.
     Retourne le titre court sans numéro, une description accrocheuse de deux phrases sans dévoiler la fin, compagnon (Braise ou aucun), objet, problematique et texte.
     Hector est un chevalier humain, et son foyer un donjon de château."""
-    with genai.Client(api_key=key, http_options=types.HttpOptions(timeout=180000)) as client:
+    with genai.Client(api_key=key, http_options=types.HttpOptions(timeout=180000, retry_options=types.HttpRetryOptions(attempts=1))) as client:
         for attempt in range(3):
-            response = client.models.generate_content(
+            response = gemini_call(lambda: client.models.generate_content(
                 model=os.getenv('GEMINI_MODEL', '').strip() or 'gemini-3.5-flash-lite', contents=prompt,
                 config=types.GenerateContentConfig(response_mime_type='application/json', response_schema=schema),
-            )
+            ), 'Écriture du conte')
             data = json.loads(response.text or '{}')
             if not all(isinstance(data.get(k), str) and data[k].strip() for k in schema['required']):
                 raise ValueError('Réponse Gemini incomplète.')
