@@ -1,0 +1,22 @@
+{
+  "titre": "Anansi ouvre la boîte aux histoires",
+  "description": "Au Ghana, dans les contes akan, vit Anansi. C’est une araignée pleine d’idées. Elle est petite, mais elle sait observer, attendre et trouver un chemin là où les autres n’en voient pas.",
+  "texte": "Au Ghana, dans les contes akan, vit Anansi. C’est une araignée pleine d’idées. Elle est petite, mais elle sait observer, attendre et trouver un chemin là où les autres n’en voient pas.\n\nDans l’histoire que nous allons raconter, toutes les histoires appartenaient à Nyame, le dieu du ciel. Il les gardait dans une boîte. Sur la terre, les voisins d’Anansi se réunissaient le soir, mais personne ne savait encore raconter un conte.\n\nUn soir, une petite araignée demanda : « Qu’est-ce qu’on pourrait écouter pendant qu’il fait nuit ? » Anansi leva les yeux vers le ciel. Il savait où se trouvaient les histoires. Restait à savoir comment les obtenir.\n\nIl tissa un fil très long. Il grimpa, se reposa, puis grimpa encore. Quand il arriva chez Nyame, ses pattes étaient fatiguées. « Je voudrais emporter ta boîte, dit-il. Les gens de la terre aimeraient écouter des histoires. »\n\nNyame souleva le couvercle. On entendit un pas sur un chemin, un rire, puis le bruit d’une porte. Anansi se pencha pour mieux écouter. « Tu peux les emporter, dit Nyame, mais rapporte-moi trois petits trésors : un caillou rond, une plume légère et une goutte de pluie. »\n\nAnansi redescendit. Au bord du chemin, il trouva plusieurs cailloux. Un piquait ses pattes, l’autre était trop lourd. Il choisit le plus rond. Sous un arbre, il attendit qu’un oiseau s’envole et découvrit une plume dans l’herbe.\n\nPour la pluie, ce fut plus difficile. Le ciel était clair. Anansi aurait pu rentrer dormir. Mais il voulait tenir sa promesse. Il se fabriqua un abri sous une feuille et attendit. Au petit matin, quelques gouttes tombèrent enfin.\n\nAnansi cueillit une feuille où brillait une perle d’eau. Il remonta son fil en la tenant bien à plat. Pas trop vite, pas trop vite… Chez Nyame, il posa ses trois trésors devant la boîte.\n\nLe dieu regarda la petite goutte. « Tu as attendu tout ce temps ? » Anansi hocha la tête. Nyame lui confia les histoires, et l’araignée les descendit doucement sur la terre.\n\nCe soir-là, ses voisins s’installèrent près de lui. Anansi ouvrit la boîte. La plus petite araignée se rapprocha. « Alors ? Comment ça commence ? » Anansi sourit : « Il était une fois une araignée qui voulait rapporter des histoires… »",
+  "language": "fr-FR",
+  "tradition": "akan, du Ghana",
+  "catalog_id": "anansi-et-les-histoires",
+  "catalog_commit": "223321e6c98a7e37b1b01eae13bccc8fdfea414a",
+  "catalog_repo": "VachetVirginie/petits-mythes",
+  "collection": "mythes",
+  "batch_id": "github-48808435728",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "number": 4,
+  "audio": "ep_4.mp3",
+  "duration": 159,
+  "pub_date": "Fri, 11 Dec 2026 15:15:08 +0000",
+  "image": "ep_4.jpg",
+  "image_title": "Anansi ouvre la boîte aux histoires",
+  "image_kind": "show-cover",
+  "image_cover_hash": "b41af65e66edb8063f8957dc31f3bbebede5919b913014e734caded2e15ff153"
+}
