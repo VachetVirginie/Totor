@@ -1,0 +1,21 @@
+{
+  "titre": "La lanterne de verre sur le chemin de ronde",
+  "description": "Une petite fille a égaré sa lanterne préférée dans le grand escalier sombre du château. Hector part à sa recherche pour l'aider à traverser sa peur du noir.",
+  "compagnon": "aucun",
+  "objet": "une petite lanterne de verre",
+  "problematique": "Apprivoiser la peur du noir et accepter de traverser l'obscurité avec quelqu'un",
+  "texte": "Toc, toc... Entre, petit voyageur. Viens t'asseoir sur le grand tapis moelleux du donjon. Dehors, la nuit est tombée sur le royaume de Clairétoile et le vent fait chanter les vieilles pierres. Installe-toi bien sous ta couette, je vais te raconter une histoire. Ce soir, la lune éclaire à peine le haut des tours et les ombres s'allongent le long des murs. Une petite fille du village s'est arrêtée près de la grande porte, le cœur un peu serré. Elle a perdu sa petite lanterne de verre, celle qui l'aidait à voir clair quand elle allait se coucher. Elle se tenait là, les yeux brillants d'une larme, sans oser faire un seul pas dans le couloir assombri. Je l'ai vue depuis ma fenêtre, alors je suis descendu sans attendre. Je porte ma cape bleu nuit et mon armure argentée brille à peine sous la faible lueur des étoiles. Nous avons parlé tous les deux. Elle m'a dit qu'elle avait peur des formes bizarres que font les meubles quand la lumière s'en va. Je lui ai souri et je lui ai proposé de marcher ensemble, côte à côte. La peur n'a pas disparu comme par magie, elle est restée un tout petit peu là, tout au fond de son estomac. C'est normal d'avoir peur du noir, tu sais. Mais avec une main amie dans la sienne, chaque pas devient plus facile. Nous avons avancé lentement dans le grand escalier en colimaçon. Le silence était doux, traversé seulement par le bruit de nos pas. Au détour d'une marche, près d'un vieux coffre en bois, un petit éclat de verre a renvoyé la lumière de la lune. C'était la lanterne. Elle était intacte. La petite fille l'a ramassée avec précaution et l'a serrée contre elle. Elle a soufflé sur la petite mèche et une lueur chaude s'est mise à danser dans la pièce, chassant les grandes ombres menaçantes. Nous sommes revenus dans la grande salle lumineuse. La lanterne repose maintenant en sécurité sur sa table, prête à veiller sur la fin de la nuit. La petite fille est rentrée chez elle, rassurée, avec encore un tout petit frisson mais le cœur plus léger. Tu vois, même les chevaliers ont parfois besoin qu'on les accompagne dans les endroits sombres. Ferme les yeux maintenant, petit voyageur. La nuit est douce autour du château de Clairétoile et ton lit est l'endroit le plus sûr du monde. Dors bien.",
+  "language": "fr-FR",
+  "collection": "hector",
+  "batch_id": "github-48795047589",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "number": 3,
+  "audio": "ep_3.mp3",
+  "duration": 135,
+  "pub_date": "Fri, 11 Dec 2026 14:33:04 +0000",
+  "image": "ep_3.jpg",
+  "image_title": "La lanterne de verre sur le chemin de ronde",
+  "image_kind": "show-cover",
+  "image_cover_hash": "0d02e7c317f5d725186869add42b81f0c14a8e570eca7a26d4a33614c615e164"
+}
