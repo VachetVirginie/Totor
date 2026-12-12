@@ -1,0 +1,21 @@
+{
+  "titre": "La petite boussole de cuivre pour le grand labyrinthe",
+  "description": "Une petite fille est perdue dans le dédale des haies du jardin royal et ne sait plus comment retrouver sa maman. Hector part à sa recherche dans les allées verdoyantes pour l'aider à traverser ce grand moment de panique.",
+  "compagnon": "aucun",
+  "objet": "une petite boussole de cuivre",
+  "problematique": "Savoir s'arrêter pour respirer et demander son chemin quand on se sent perdu dans un endroit inconnu",
+  "texte": "Toc, toc... Entre, petit voyageur. Installe-toi bien contre le tapis moelleux du donjon. Ici, le feu crépite doucement dans la grande cheminée de pierre et la nuit enveloppe tout le château de Clairétoile. Je suis Hector, le chevalier de ces lieux. Je venais juste de ranger quelques cartes sur ma grande table de bois quand la porte s'est entrouverte. Une petite fille aux couettes défaites est entrée en courant, le souffle court, serrant contre son cœur une petite boussole de cuivre. Elle s'appelait Louise. Elle était allée jouer dans le grand labyrinthe de hautes haies au fond du verger, mais les sentiers se ressemblaient tous et elle avait fini par tourner en rond. Elle avait eu très peur de ne plus jamais retrouver le chemin de la maison. Ses grands yeux étaient pleins de larmes retenues et ses petites mains trembraient un tout petit peu. Je me suis accroupi à sa hauteur pour être bien à sa place, sans me presser. Je lui ai proposé de s'asseoir un instant sur un banc de pierre tout près des fleurs de sureau, juste pour souffler un bon coup. Quand on a le cœur qui bat trop vite, courir partout ne sert à rien. Il faut accepter de s'arrêter, même si l'on a envie de pleurer. Louise a posé sa petite boussole de cuivre sur ses genoux et a pris trois grandes inspirations avec moi, en gonflant bien son ventre comme un petit ballon. Ensemble, nous avons regardé autour de nous. Les hautes haies vertes n'étaient plus effrayantes du tout. Nous avons repris notre marche très lentement, main dans la main, en écoutant le chant des oiseaux qui se préparaient à dormir dans les branches. Au bout de l'allée, nous avons aperçu la silhouette rassurante de sa maman qui l'attendait près de la fontaine. Louise a couru vers elle pour lui faire un grand câlin, et sa maman l'a serrée bien fort contre elle. La petite boussole de cuivre est désormais rangée dans le coffre en bois du donjon, en sécurité pour la nuit. Si tu as peur de te perdre demain, souviens-toi qu'il suffit de t'arrêter, de respirer et de chercher une main amie pour t'accompagner. Ferme maintenant tes paupières, petit voyageur. La nuit est douce et le château veille sur tes rêves.",
+  "language": "fr-FR",
+  "collection": "hector",
+  "batch_id": "github-48963152802",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "number": 6,
+  "audio": "ep_6.mp3",
+  "duration": 138,
+  "pub_date": "Sat, 12 Dec 2026 10:28:56 +0000",
+  "image": "ep_6.jpg",
+  "image_title": "La petite boussole de cuivre pour le grand labyrinthe",
+  "image_kind": "show-cover",
+  "image_cover_hash": "0d02e7c317f5d725186869add42b81f0c14a8e570eca7a26d4a33614c615e164"
+}

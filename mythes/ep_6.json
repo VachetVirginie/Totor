@@ -1,0 +1,22 @@
+{
+  "titre": "La colline-parapluie de Krishna",
+  "description": "Dans un village de l’Inde vivait Krishna. Il avait l’apparence d’un garçon et gardait les vaches avec ses amis. Les villageois l’aimaient pour sa gaieté. Ils savaient aussi qu’il était un dieu, capable de les protéger quand un grand danger arrivait.",
+  "texte": "Dans un village de l’Inde vivait Krishna. Il avait l’apparence d’un garçon et gardait les vaches avec ses amis. Les villageois l’aimaient pour sa gaieté. Ils savaient aussi qu’il était un dieu, capable de les protéger quand un grand danger arrivait.\n\nTout près du village se dressait la colline de Govardhan. Les vaches y trouvaient de l’herbe. Ses arbres donnaient de l’ombre, et ses pentes retenaient l’eau qui nourrissait les prés. Krishna avait proposé de remercier la colline pour tous ces cadeaux.\n\nMais Indra, le dieu de la pluie, voulait qu’on pense surtout à lui. Dans ce conte, il se fâcha et envoya de gros nuages. La pluie tomba sur les toits, sur les chemins, sur les paniers. Bientôt, les prés furent pleins d’eau.\n\nUne enfant chercha un abri sous un auvent. Une goutte lui tomba sur la joue. Elle se décala, et une autre lui mouilla l’oreille. Même les vaches ne trouvaient plus d’endroit sec. « Krishna ! appela-t-elle. Où pouvons-nous aller ? »\n\nKrishna regarda les familles qui se rapprochaient. Il fallait un abri assez grand pour les enfants, les grands, les vaches et les petits veaux. Il marcha jusqu’à Govardhan, se baissa et souleva la colline d’un seul doigt.\n\nUn grand espace apparut dessous. La terre y était sèche. « Venez ! » dit Krishna. Les premiers habitants entrèrent doucement. Puis les autres suivirent, avec leurs paniers et leurs animaux. La colline était devenue un immense parapluie.\n\nLa petite fille appela une vache qui hésitait près de l’entrée. Elle lui montra une place à côté d’elle. Un voisin ouvrit un panier de galettes. Chacun en prit un morceau. Dehors, la pluie faisait toujours : ploc, ploc, ploc.\n\nPour patienter, l’enfant compta les taches de la vache. Mais la vache tournait chaque fois qu’elle voulait compter l’autre côté. L’enfant riait. Krishna l’entendit et sourit sans lâcher la colline.\n\nIndra vit enfin que sa colère faisait souffrir tout un village. Il rappela ses nuages. Le bruit de la pluie devint plus doux, puis s’arrêta. Le soleil éclaira l’entrée de l’abri.\n\nQuand tout le monde fut sorti, Krishna reposa Govardhan. La petite fille suivit sa vache dans le pré. L’animal renifla une fleur mouillée. Il n’avait plus qu’une seule goutte au bout du nez. « Ça, au moins, je peux le compter ! » dit l’enfant.",
+  "language": "fr-FR",
+  "tradition": "hindoue",
+  "catalog_id": "krishna-et-la-colline",
+  "catalog_commit": "8bd33a7819317384beaccfa2f5c71e0d63d0f986",
+  "catalog_repo": "VachetVirginie/petits-mythes",
+  "collection": "mythes",
+  "batch_id": "github-48963152802",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "number": 6,
+  "audio": "ep_6.mp3",
+  "duration": 158,
+  "pub_date": "Sat, 12 Dec 2026 10:30:44 +0000",
+  "image": "ep_6.jpg",
+  "image_title": "La colline-parapluie de Krishna",
+  "image_kind": "show-cover",
+  "image_cover_hash": "b41af65e66edb8063f8957dc31f3bbebede5919b913014e734caded2e15ff153"
+}
