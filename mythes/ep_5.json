@@ -1,0 +1,22 @@
+{
+  "titre": "Nüwa répare le ciel",
+  "description": "Dans un ancien conte chinois, une déesse nommée Nüwa veillait sur les gens de la terre. Elle savait fabriquer des choses extraordinaires. Quand quelque chose allait mal dans le monde, elle cherchait comment le réparer.",
+  "texte": "Dans un ancien conte chinois, une déesse nommée Nüwa veillait sur les gens de la terre. Elle savait fabriquer des choses extraordinaires. Quand quelque chose allait mal dans le monde, elle cherchait comment le réparer.\n\nUn matin, elle entendit un bruit inhabituel. Les portes claquaient. Les arbres se penchaient. Au village, les habitants couraient après leurs paniers et leurs chapeaux. Nüwa leva la tête : une grande fente s’était ouverte dans le ciel.\n\nLe vent s’y engouffrait. Il descendait jusque dans les maisons et faisait danser la poussière. Un enfant essaya de rattraper son chapeau, mais le vent l’emporta dans un arbre. Nüwa attendit qu’une branche se baisse et le lui rendit.\n\n« Est-ce que ça va souffler toujours ? » demanda l’enfant. Nüwa regarda la fente. Ses bords étaient tout irréguliers. « Il faut d’abord la boucher », répondit-elle.\n\nElle partit chercher des pierres de cinq couleurs. Elle en trouva près de la rivière et au pied de la montagne. Une petite fille l’accompagna. Elle ramassait les pierres que Nüwa lui montrait et les rangeait dans un panier.\n\n« Celle-ci est bleue comme la rivière ! — Garde-la, dit Nüwa. — Et celle-ci ressemble à ma soupe ! » La déesse rit. À chaque nouvelle couleur, la petite fille inventait un nom.\n\nQuand le panier fut plein, Nüwa chauffa les pierres avec son pouvoir. Elles devinrent molles et se mélangèrent. Nüwa en fit une grande pièce, assez solide pour réparer le ciel.\n\nElle la souleva et la posa contre la fente. Il restait un trou sur le côté. Elle poussa doucement un bord, puis l’autre. En bas, le vent soufflait encore, mais les arbres se redressaient déjà.\n\nLa petite fille tenait son panier vide contre elle. Elle regardait Nüwa travailler, tout en haut. Un dernier filet d’air fit voler ses cheveux. Puis il s’arrêta. Le ciel était réparé.\n\nAu village, les gens ouvrirent leurs portes. Les paniers restèrent par terre, les chapeaux sur les têtes. La petite fille leva les yeux. À l’endroit de la réparation, plusieurs couleurs brillaient ensemble.\n\nElle chercha longtemps le bleu de sa pierre. « Je crois que je la vois ! » dit-elle. Nüwa vint s’asseoir près d’elle. Elles regardèrent les nuages passer sans se presser, pendant que le repas cuisait dans une maison enfin tranquille.",
+  "language": "fr-FR",
+  "tradition": "chinoise",
+  "catalog_id": "nuwa-et-le-ciel",
+  "catalog_commit": "8bd33a7819317384beaccfa2f5c71e0d63d0f986",
+  "catalog_repo": "VachetVirginie/petits-mythes",
+  "collection": "mythes",
+  "batch_id": "github-48939056517",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "number": 5,
+  "audio": "ep_5.mp3",
+  "duration": 137,
+  "pub_date": "Sat, 12 Dec 2026 06:02:35 +0000",
+  "image": "ep_5.jpg",
+  "image_title": "Nüwa répare le ciel",
+  "image_kind": "show-cover",
+  "image_cover_hash": "b41af65e66edb8063f8957dc31f3bbebede5919b913014e734caded2e15ff153"
+}

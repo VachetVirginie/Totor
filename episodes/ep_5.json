@@ -1,0 +1,21 @@
+{
+  "titre": "La petite trompette de fer pour le grand orchestre",
+  "description": "Une petite fille craint de jouer trop fort et de se tromper devant tout le village lors de la fête de la musique au château de Clairétoile. Hector l'aide à apprivoiser son trac pour trouver le courage d'oser souffler dans son instrument.",
+  "compagnon": "aucun",
+  "objet": "une petite trompette de fer",
+  "problematique": "Oser se montrer et jouer devant les autres quand on a peur du regard des gens et de faire une fausse note",
+  "texte": "Toc, toc. Entre, petit voyageur. Installe-toi bien au chaud sur le grand tapis moelleux du donjon pendant que la nuit doucement enveloppe les tours de pierre du château de Clairétoile. Dehors, le vent souffle dans les branches du verger, mais ici, la flamme de l'âtre danse et tout est paisible. Un petit garçon ou une petite fille est venu me voir tout à l'heure, les yeux brillants et la lèvre un peu tremblante. Elle tenait contre elle une petite trompette de fer un peu cabossée, qu'elle serrait très fort dans ses mains. Elle m'a dit qu'elle n'osait pas souffler dedans pour la grande fête de la musique ce soir. Elle avait peur de faire un bruit bizarre, peur que tout le monde se moque d'elle et que le son soit faux. Je me suis accroupi à sa hauteur pour être bien en face d'elle, et j'ai posé ma main sur son épaule par-dessus ma cape bleu nuit. Je lui ai dit que c'était tout à fait normal d'avoir le cœur qui bat très vite avant de se lancer. J'ai pris la petite trompette de fer entre mes doigts gantés de cuir souple, et je lui ai proposé d'essayer toutes les deux, tout doucement, cachées derrière le grand coffre en bois sculpté où je range les objets retrouvés. Je lui ai expliqué que les chevaliers aussi ont le trac avant d'affronter une nouvelle épreuve, et que le courage ce n'est pas de ne pas avoir peur, c'est d'avancer tout doucement malgré tout. Ensemble, nous avons fait un tout petit son, un tout petit bruit timide qui a fait sourire un peu la petite musicienne. Elle a repris son instrument, elle a inspiré une grande bouffée d'air frais, et elle a soufflé une première note, puis une deuxième, un peu plus assurée. Le son résonnait joliment contre les pierres anciennes du donjon, sans aucune moquerie, seulement la musique qui grandissait. Elle n'était plus toute seule avec sa grosse boule dans le ventre, et même si le trac était encore un peu là, tout près, il faisait beaucoup moins peur. Nous avons rangé la petite trompette de fer bien au chaud dans sa boîte pour qu'elle soit prête au moment venu, bien en sécurité en attendant la grande fête du royaume. Maintenant, tu peux fermer les yeux, écouter le silence du donjon qui veille sur toi, et laisser ton souffle devenir calme et régulier pour un doux sommeil.",
+  "language": "fr-FR",
+  "collection": "hector",
+  "batch_id": "github-48939056517",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "number": 5,
+  "audio": "ep_5.mp3",
+  "duration": 133,
+  "pub_date": "Sat, 12 Dec 2026 06:01:39 +0000",
+  "image": "ep_5.jpg",
+  "image_title": "La petite trompette de fer pour le grand orchestre",
+  "image_kind": "show-cover",
+  "image_cover_hash": "0d02e7c317f5d725186869add42b81f0c14a8e570eca7a26d4a33614c615e164"
+}
