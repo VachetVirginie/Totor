@@ -23,3 +23,7 @@ Références : [Présentation officielle Quelle Histoire](https://www.quellehist
 ## Transition de fin
 
 La narration est conservée intégralement, sans fondu ni chevauchement musical sur ses derniers mots. Une pause de deux secondes sépare la dernière phrase du jingle de sortie. Avec les jingles habituels, cela ajoute quatre secondes au montage précédent : suppression de deux secondes de chevauchement et ajout de deux secondes de pause. Cette règle vaut pour les deux émissions lors des prochaines générations.
+
+## Kama
+
+La troisième émission possède sa direction propre, dans le même module : voix Puck configurable séparément, conteur adulte à la troisième personne pour les deux à cinq ans, humour tendre et malice. Le rituel de fin reste joyeux, sans imposer le coucher. Son jingle dure cinq secondes et la sortie trois secondes, après la pause de deux secondes.

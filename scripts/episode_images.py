@@ -30,7 +30,7 @@ def lines_for(text, face, width):
 
 def create_card(title, number, collection, destination, cover=None):
     if cover is None:
-        cover = Path(__file__).resolve().parents[1] / ('assets/cover-mythes.jpg' if collection == 'mythes' else 'assets/cover.jpg')
+        cover = Path(__file__).resolve().parents[1] / {'hector': 'assets/cover.jpg', 'mythes': 'assets/cover-mythes.jpg', 'kama': 'assets/cover-kama.jpg'}[collection]
     if Path(cover).is_file():
         destination = Path(destination)
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -41,7 +41,7 @@ def create_card(title, number, collection, destination, cover=None):
     draw = ImageDraw.Draw(image)
     gold, cream = '#efc271', '#fff2d6'
     draw.rounded_rectangle((60,60,1540,1540),radius=60,outline=gold,width=5)
-    brand = 'QUAND LE MONDE RÊVAIT' if myths else 'HECTOR & BRAISE'
+    brand = 'KAMA' if collection == 'kama' else 'QUAND LE MONDE RÊVAIT' if myths else 'HECTOR & BRAISE'
     face = font(85)
     y = 130
     for line in lines_for(brand, face, 1320):

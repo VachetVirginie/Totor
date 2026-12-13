@@ -40,18 +40,19 @@ def split_text(text, limit=4500):
 
 
 
-def resolve_voice(language):
+def resolve_voice(language, collection='hector'):
     if language not in LANGUAGES:
         raise ValueError('Langue non prise en charge.')
-    voice = os.getenv('GEMINI_VOICE', '').strip() or 'Charon'
+    voice = (os.getenv('GEMINI_KAMA_VOICE', '').strip() or 'Puck') if collection == 'kama' else (os.getenv('GEMINI_VOICE', '').strip() or 'Charon')
     if voice not in VOICES:
-        raise ValueError(f'GEMINI_VOICE doit être choisi parmi {", ".join(VOICES)}.')
+        variable = 'GEMINI_KAMA_VOICE' if collection == 'kama' else 'GEMINI_VOICE'
+        raise ValueError(f'{variable} doit être choisi parmi {", ".join(VOICES)}.')
     return voice, LANGUAGES[language]
 
 
-def prepare_voice(language):
+def prepare_voice(language, collection='hector'):
     import imageio_ffmpeg
-    voice, code = resolve_voice(language)
+    voice, code = resolve_voice(language, collection)
     if not os.getenv('GEMINI_API_KEY', '').strip():
         raise ValueError('Renseigner GEMINI_API_KEY dans .env.')
     encoder = imageio_ffmpeg.get_ffmpeg_exe()
@@ -71,13 +72,22 @@ def narration_prompt(text, language, collection='hector'):
         "Tu racontes à la première personne, comme un adulte de confiance assis près d'un enfant. "
         "Accueille les inquiétudes avec tendresse, donne de l'élan à la quête, puis apaise progressivement la fin."
     )
+    age = 'deux à cinq' if collection == 'kama' else 'quatre à huit'
+    ending = ("Termine avec un sourire dans la voix, sur un rituel complice et joyeux ; pas de berceuse."
+              if collection == 'kama' else "Ralentis doucement la dernière partie, sans étirer les mots ni perdre la netteté des consonnes.")
+    if collection == 'kama':
+        role = ("Tu es le conteur complice des aventures de Kama, prononcé ka-ma, un petit garçon de trois ans et demi. "
+                "Raconte à la troisième personne avec une énergie joyeuse et une malice tendre. "
+                "Fais entendre son imagination et la chute comique, sans caricature de voix d'enfant. "
+                "Le débit est fluide, autour de cent trente à cent quarante mots par minute, sans longues pauses. "
+                "Mia est sa chienne shiba et Hijo son chat noir. Son entourage est rassurant.")
     return f"""Lis uniquement le texte ci-dessous dans cette langue : {language}.
 {role}
 
 DIRECTION D'INTERPRÉTATION :
 Raconte comme un comédien de livre audio jeunesse : une parole incarnée, claire, chaleureuse et naturelle.
 Garde ton timbre habituel et une présence proche. Articule avec souplesse, sans détacher chaque syllabe.
-Adresse-toi à un enfant de quatre à huit ans, avec respect et complicité, sans ton infantilisant.
+Adresse-toi à un enfant de {age} ans, avec respect et complicité, sans ton infantilisant.
 Donne une intention à chaque phrase : curiosité, hésitation, petite surprise, soulagement ou joie selon son sens.
 Fais vivre les dialogues par de légères variations d'intonation et d'attitude, en gardant la même voix de conteur.
 Les enfants peuvent sembler hésitants ou enthousiastes ; les adultes sont accueillants. Aucune voix aiguë forcée.
@@ -85,7 +95,7 @@ Adopte un débit posé mais fluide. Varie légèrement le rythme : un peu d'éla
 Place les respirations aux changements d'idée et les pauses courtes avant une découverte ou après une question.
 Évite les longues pauses systématiques, les fins de phrase toutes identiques et la mélodie répétitive de lecture automatique.
 Le suspense reste léger et rassurant. Ne crie pas, ne chuchote pas artificiellement, ne surjoue pas.
-Ralentis doucement la dernière partie, sans étirer les mots ni perdre la netteté des consonnes.
+{ending}
 Préserve les noms propres et la ponctuation. N'ajoute aucun rire, bruitage, musique ou parole au texte.
 Ne lis aucune de ces instructions. Ne cite aucun lien de source et ne lis aucun crédit technique.
 Lis le texte intégralement, sans ajout ni résumé, jusqu'à la dernière phrase.
@@ -178,7 +188,7 @@ def audio_segment():
     return AudioSegment
 
 
-def mix_audio(narration, jingle=None):
+def mix_audio(narration, jingle=None, intro_ms=6000, outro_ms=8000):
     """Conserve la narration intacte, puis deux secondes de pause avant le jingle."""
     AudioSegment = audio_segment()
     if jingle is None:
@@ -186,8 +196,8 @@ def mix_audio(narration, jingle=None):
     if len(jingle) < 2000:
         raise ValueError('Le jingle doit durer au moins deux secondes.')
     music = jingle - 14
-    intro = music[:6000].fade_in(500).fade_out(min(2000, len(music)))
-    outro = music[:8000].fade_in(1000).fade_out(min(3000, len(music)))
+    intro = music[:intro_ms].fade_in(500).fade_out(min(2000, len(music)))
+    outro = music[:outro_ms].fade_in(1000).fade_out(min(3000, len(music)))
     return intro + narration + AudioSegment.silent(duration=2000) + outro
 
 
@@ -201,7 +211,7 @@ def voice_and_mix(text, destination, language, prepared=None, jingle_path=None, 
     if jingle_path.exists():
         decoded = subprocess.run([settings['encoder'], '-v', 'error', '-i', str(jingle_path), '-f', 'wav', 'pipe:1'], check=True, capture_output=True)
         jingle = AudioSegment.from_wav(io.BytesIO(decoded.stdout))
-    result = mix_audio(narration, jingle)
+    result = mix_audio(narration, jingle, intro_ms=5000, outro_ms=3000) if settings.get('narration') == 'kama' else mix_audio(narration, jingle)
     destination = Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with result.export(format='wav') as wav:

@@ -1,0 +1,21 @@
+{
+  "titre": "Kama et le dragon du nez bouché",
+  "description": "Atchoum ! Kama est enrhumé et doit rester à la maison. Sous sa couverture, il découvre pourtant un mystérieux dragon… qui a peut-être besoin d’un mouchoir !",
+  "objet": "une boîte de mouchoirs",
+  "problematique": "Accepter de se reposer quand on voudrait jouer dehors",
+  "texte": "Ce matin, le nez de Kama fait un drôle de bruit.\nFrrr… Atchoum !\nPas de sortie aujourd’hui. Kama reste à la maison.\nIl regarde ses baskets.\n— Même les flaques vont s’ennuyer sans moi.\n\nSur le canapé, une couverture attend. Mia, sa chienne shiba, dort à côté. Hijo, le chat noir, surveille une boîte de mouchoirs.\nKama se glisse sous la couverture. Son nez siffle.\n— Attends, attends, attends… J’ai une idée de super Kama !\nCe n’est pas un nez bouché. C’est un dragon caché !\n\nDans son imagination, la couverture devient une grotte. Les coussins sont des montagnes. La boîte de mouchoirs ? Un coffre de nuages blancs.\n— Dragon du canapé, je viens te rencontrer !\nKama avance une main. Quelque chose remue.\nUne patte noire apparaît.\n— Hijo ! Tu travailles pour le dragon ?\nLe chat se roule en boule, sans répondre.\n\nKama prépare un nuage de papier pour son mystérieux voisin.\nMais son nez le chatouille.\nAtchoum !\nLe mouchoir s’envole et se pose sur sa tête.\nMia entrouvre un œil.\n— Ah, dit Kama. Le dragon, c’était moi !\n\nIl se mouche, puis s’installe contre les coussins. Un adulte lui apporte son livre préféré.\nLes flaques peuvent attendre. Aujourd’hui, le dragon garde son canapé.\nKama tourne une page et murmure :\n— Même les dragons ont le droit de se reposer.\n\nPetite aventure terminée. Grande idée pour demain !",
+  "language": "fr-FR",
+  "editorial_origin": "Rédaction originale pour les deux aventures demandées",
+  "collection": "kama",
+  "batch_id": "local-762caa58-2e75-48a9-b78e-604b575f835e",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Puck",
+  "number": 1,
+  "audio": "ep_1.mp3",
+  "duration": 99,
+  "pub_date": "Sun, 13 Dec 2026 21:25:56 +0000",
+  "image": "ep_1-illustration.jpg",
+  "image_title": "Kama et le dragon du nez bouché",
+  "image_kind": "illustration",
+  "image_prompt": "docs/kama/episode-1-prompt.txt"
+}

@@ -1,0 +1,21 @@
+{
+  "titre": "Kama, Sophie et Solène : le grand parcours",
+  "description": "Au centre de loisirs, Kama rencontre Sophie et Solène. Ensemble, ils se lancent dans un concours de parcours… mais comment traverser une rivière sans mouiller ses chaussettes ?",
+  "objet": "des cerceaux et un tunnel de motricité",
+  "problematique": "Se faire des amis et prendre plaisir à essayer ensemble",
+  "texte": "Au centre de loisirs, Kama découvre une salle pleine de couleurs.\nDes cerceaux. Un tunnel. Des tapis.\nUne petite fille lui sourit.\n— Moi, c’est Sophie. Tu viens avec nous ?\n— Et moi, Solène ! On fait un concours de parcours.\n\nKama regarde les cerceaux.\n— Attends, attends, attends… J’ai une idée de super Kama !\nCe sont des îles. Le tapis bleu, c’est une rivière !\n\nL’animatrice explique le chemin. Chacun attend son tour.\nSophie commence. Elle pose un pied dans chaque cerceau, traverse le tapis et rampe dans le tunnel.\n— Je suis une loutre ! annonce-t-elle.\nSolène passe ensuite, à petits pas de souris.\n\nKama avance. Un cerceau, puis deux. Devant le tunnel, il s’arrête.\n— Et s’il y avait un crocodile ?\nSophie se penche à l’autre bout.\n— Je vois seulement ta chaussette !\nKama rit. Il rampe et ressort près de ses nouvelles copines.\n\nPour le deuxième concours, ils choisissent de traverser sans toucher la rivière.\nOups ! Le pied de Kama dépasse.\n— Plouf, dit Solène. Une chaussette mouillée pour de faux !\n— Je recommence, décide Kama.\nCette fois, Sophie lui montre où poser le pied. Solène l’encourage.\n\nÀ l’arrivée, ils tapent doucement dans leurs mains.\n— Qui a gagné ? demande Kama.\n— Moi, j’ai gagné deux copains, répond Sophie.\nKama réfléchit.\n— Alors, j’ai gagné deux copines. Et aucun crocodile !\n\nPetite aventure terminée. Grande idée pour demain !",
+  "language": "fr-FR",
+  "editorial_origin": "Rédaction originale pour les deux aventures demandées",
+  "collection": "kama",
+  "batch_id": "local-3515cad9-ba11-4ad9-859a-0af0396ade88",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Puck",
+  "number": 2,
+  "audio": "ep_2.mp3",
+  "duration": 96,
+  "pub_date": "Sun, 13 Dec 2026 21:27:01 +0000",
+  "image": "ep_2-illustration.jpg",
+  "image_title": "Kama, Sophie et Solène : le grand parcours",
+  "image_kind": "illustration",
+  "image_prompt": "docs/kama/episode-2-prompt.txt"
+}

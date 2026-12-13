@@ -8,9 +8,9 @@ on:
         options: [generer, publier]
         default: generer
       collection:
-        description: Les deux à la suite, les quêtes seules ou les mythes seuls
+        description: Les deux émissions historiques, les trois, ou une seule émission
         type: choice
-        options: [both, hector, mythes]
+        options: [both, all, hector, mythes, kama]
         default: both
       langue:
         description: Langue du conte
@@ -33,7 +33,7 @@ on:
         required: false
   push:
     branches: [main]
-    paths: ['episodes/**', 'mythes/**', 'mythes.json', 'assets/**', 'docs/**', 'scripts/**', 'podcast.json', 'requirements*.txt', '.github/workflows/**']
+    paths: ['episodes/**', 'mythes/**', 'kama/**', 'kama.json', 'mythes.json', 'assets/**', 'docs/**', 'scripts/**', 'podcast.json', 'requirements*.txt', '.github/workflows/**']
   schedule:
     - cron: '0 7 * * 3'
 permissions:
@@ -74,6 +74,9 @@ jobs:
           if [ ! -f assets/jingle-mythes.mp3 ]; then
             python scripts/create_jingle.py --collection mythes
           fi
+          if [ ! -f assets/jingle-kama.mp3 ]; then
+            python scripts/create_jingle.py --collection kama
+          fi
       - name: Générer les histoires
         id: generate
         if: github.event_name != 'push' && inputs.mode != 'publier'
@@ -82,19 +85,20 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL || 'gemini-2.5-flash-preview-tts' }}
           GEMINI_VOICE: ${{ vars.GEMINI_VOICE || 'Charon' }}
+          GEMINI_KAMA_VOICE: ${{ vars.GEMINI_KAMA_VOICE || 'Puck' }}
           PODCAST_EMAIL: ${{ vars.PODCAST_EMAIL }}
           LANGUE: ${{ inputs.langue || 'Français' }}
           COLLECTION: ${{ inputs.collection || 'both' }}
         run: python scripts/generate.py --collection "$COLLECTION"
-      - name: Conserver les épisodes terminés même si le second a échoué
+      - name: Conserver les épisodes terminés même si une autre émission échoue
         if: always() && !cancelled() && steps.tests.outcome == 'success' && steps.generate.outcome != 'skipped' && steps.generate.outcome != ''
         run: |
           git config user.name 'Hector Bot'
           git config user.email 'bot@users.noreply.github.com'
-          git add episodes mythes assets/jingle.mp3 assets/jingle-mythes.mp3
+          git add episodes mythes kama assets/jingle.mp3 assets/jingle-mythes.mp3 assets/jingle-kama.mp3
           python scripts/check_secrets.py --staged
           if ! git diff --cached --quiet; then
-            git commit -m 'Publier les histoires terminées des deux collections'
+            git commit -m 'Publier les histoires terminées des collections choisies'
             git push origin HEAD:main
           fi
       - name: Construire le site et le flux RSS publics

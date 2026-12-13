@@ -1,4 +1,4 @@
-"""Deux collections, pages d'épisode et flux séparés ; URL audio historiques stables."""
+"""Trois collections, pages d'épisode et flux séparés ; URL audio historiques stables."""
 import html
 import json
 from pathlib import Path
@@ -11,6 +11,7 @@ ITUNES = 'http://www.itunes.com/dtds/podcast-1.0.dtd'
 ET.register_namespace('itunes', ITUNES)
 PODCAST = json.loads((ROOT / 'podcast.json').read_text(encoding='utf-8'))
 MYTHS = json.loads((ROOT / 'mythes.json').read_text(encoding='utf-8'))
+KAMA = json.loads((ROOT / 'kama.json').read_text(encoding='utf-8'))
 SERIES = {
     'hector': {'data': 'episodes', 'page': 'hector-braise', 'audio': 'episodes',
                'feed': 'feed.xml', 'cover': 'assets/cover.jpg', 'meta': PODCAST,
@@ -18,6 +19,9 @@ SERIES = {
     'mythes': {'data': 'mythes', 'page': 'mythes', 'audio': 'mythes/episodes',
                'feed': 'mythes/feed.xml', 'cover': 'assets/cover-mythes.jpg', 'meta': MYTHS,
                'intro': 'Les légendes du monde, racontées pour les petits curieux.'},
+    'kama': {'data': 'kama', 'page': 'kama', 'audio': 'kama/episodes',
+             'feed': 'kama/feed.xml', 'cover': 'assets/cover-kama.jpg', 'meta': KAMA,
+             'intro': 'Les petites aventures d’un très grand héros de trois ans et demi.'},
 }
 CSS = '''body{font:1.1rem/1.65 system-ui,sans-serif;background:#faf6ed;color:#26382d;max-width:52rem;margin:auto;padding:1.5rem}a{color:#245e42}a:focus-visible,summary:focus-visible,audio:focus-visible{outline:3px solid #7d370c;outline-offset:4px}article,.collection{border-top:1px solid #69786d;padding:1.5rem 0}audio{width:100%}summary{cursor:pointer}img{max-width:100%;height:auto}.skip{position:absolute;left:-10000px}.skip:focus{position:static}nav{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}.meta{font-size:.95rem}'''
 esc = html.escape
@@ -136,7 +140,7 @@ def build_site(root, output, url, email='', require_cover=False):
         path = root / series['cover']
         if path.exists():
             shutil.copy2(path, output / series['cover'])
-    for filename in ('jingle.mp3', 'jingle-mythes.mp3'):
+    for filename in ('jingle.mp3', 'jingle-mythes.mp3', 'jingle-kama.mp3'):
         jingle = root / 'assets' / filename
         if jingle.exists():
             shutil.copy2(jingle, output / 'assets' / filename)
@@ -149,5 +153,5 @@ def build_site(root, output, url, email='', require_cover=False):
             thumbnail = f'<img src="{series["audio"]}/{episode["image"]}" width="200" height="200" alt="">' if episode.get('image') else ''
             latest = f'<article><p class="meta">Dernier épisode</p><h3><a href="{series["page"]}/episode-{episode["number"]}.html">{esc(episode["titre"])}</a></h3>{thumbnail}<p class="episode-description">{esc(episode.get("description", ""))}</p></article>'
         summaries.append(f'''<section class="collection"><h2><a href="{series['page']}/index.html">{esc(series['meta']['title'])}</a></h2>{cover_html(root, series, '')}<p>{esc(series['meta']['description'])}</p>{latest}<p><a href="{series['page']}/index.html">Écouter les histoires</a> · <a href="{series['feed']}">Flux RSS</a></p></section>''')
-    (output / 'index.html').write_text(layout('Les histoires du soir', '<h1>Les histoires du soir</h1><p>Deux collections pour explorer, rêver et grandir à son rythme.</p>' + ''.join(summaries)), encoding='utf-8')
+    (output / 'index.html').write_text(layout('Les histoires du soir', '<h1>Les histoires du soir</h1><p>Trois collections pour explorer, rire, rêver et grandir à son rythme.</p>' + ''.join(summaries)), encoding='utf-8')
     (output / '.nojekyll').touch()

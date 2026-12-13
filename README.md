@@ -1,4 +1,4 @@
-# Hector & Braise — Les quêtes du soir
+# Les histoires : Hector & Braise, Quand le monde rêvait et Kama
 
 Hector, chevalier humain du château de Clairétoile, part retrouver des objets et accompagne les enfants dans les petits défis du quotidien. Son ami dragon Braise participe à certaines quêtes. La bible éditoriale se trouve dans `docs/univers.md`.
 
@@ -84,10 +84,11 @@ Un verrou commun empêche deux publications simultanées. Les épisodes terminé
 
 Le titre, la description et l'auteur publics sont centralisés dans **`podcast.json`**. La couverture est `assets/cover.jpg`. La référence maîtresse est `assets/hector-braise-reference.png`. Les caractéristiques visuelles des personnages et le prompt complet de couverture sont documentés dans `docs/personnages-prompt.md` et `docs/cover-prompt.txt`. Utiliser l'illustration existante comme référence pour les prochaines images : un prompt seul ne garantit pas une identité parfaitement identique.
 
-## Deux émissions distinctes
+## Trois émissions distinctes
 
 - **Hector & Braise — Les quêtes du soir** : `podcast.json`, pages `hector-braise/`, épisodes du dépôt `episodes/`, flux historique inchangé `feed.xml`.
 - **Quand le monde rêvait** : `mythes.json`, pages `mythes/`, épisodes du dépôt `mythes/`, flux `mythes/feed.xml`.
+- **Kama — Les petites grandes aventures** : `kama.json`, pages `kama/`, épisodes du dépôt `kama/`, flux `kama/feed.xml`.
 - Chaque récit a sa page `episode-N.html` au sein de sa collection.
 - Le titre, la description et l'image de chaque épisode sont sauvegardés dans `ep_N.json`, le fichier de miniature référencé dans son champ `image`, et une fiche `ep_N.md` lisible sur GitHub.
 - Les miniatures automatiques reprennent la couverture illustrée de chaque émission dans un fichier propre à chaque épisode, sans appel à une API d’image. Une illustration personnalisée (`image_kind: illustration`) est conservée et ne sera pas remplacée à la reconstruction. Le pilote de Māui possède sa propre illustration.
@@ -145,3 +146,22 @@ Chaque audio dispose d'une transcription intégrale, d'un lecteur sans démarrag
 - Facturation GitHub : https://docs.github.com/en/actions/concepts/billing-and-usage
 - GitHub Pages : https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 - RGAA : https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4
+
+
+## Kama — Les petites grandes aventures
+
+Troisième émission indépendante pour les deux à cinq ans. Métadonnées dans `kama.json`, bible dans `docs/kama/univers.md`, référence visuelle dans `docs/kama/personnages-prompt.md` et `assets/kama-reference.png`. La famille reste en arrière-plan sans préciser sa composition. Aucun adulte sur les couvertures ou miniatures. Mia est un shiba roux et crème ; Hijo est entièrement noir. Le style validé est le crayon libre et la gouache mate sur papier crème, d’après la référence fournie par l’utilisatrice.
+
+Le générateur `scripts/kama.py` écrit des textes de 210 à 240 mots. La narration utilise Puck par défaut, réglable séparément avec `GEMINI_KAMA_VOICE`. Les voix des émissions existantes sont conservées. La synthèse reprend les consignes de narration jeunesse avec davantage de malice et un public plus jeune. Un épisode dépassant 150 secondes est refusé pour révision, jamais tronqué.
+
+Le jingle original `assets/jingle-kama.mp3` est instrumental : motif de cinq secondes au timbre de xylophone et de cordes pincées synthétisées. Il ne contient pas encore le refrain chanté proposé. Aucun bruitage de voix ou d’animaux n’est ajouté en dehors du texte. La signature « Kama, Kama, qu’est-ce que tu inventes encore là ? — Bah… une idée ! » reste une piste pour une version chantée future, qui devra être écoutée et validée. Le montage actuel utilise cinq secondes d’introduction, la narration intégrale, deux secondes de silence et trois secondes de sortie.
+
+Pages publiques : `https://vachetvirginie.github.io/Totor/kama/` ; flux RSS : `https://vachetvirginie.github.io/Totor/kama/feed.xml`. Les deux pilotes possèdent un MP3, un texte, une description, une illustration distincte et une fiche Markdown. Les illustrations ont été créées avec l’outil d’image intégré, puis les prompts finaux conservés dans `docs/kama/`. Les prochains épisodes automatiques utilisent une copie de la couverture comme image provisoire ; leurs illustrations originales se préparent ici et se remplacent dans les métadonnées avec `image_kind: illustration`.
+
+Dans Actions, choisir `kama` pour une aventure de Kama ou `all` pour les trois émissions. `both` garde son sens historique : Hector puis les mythes. La programmation actuelle continue d’utiliser `both` ; Kama se lance manuellement pendant l’écoute des pilotes. Le mode `publier` et les pushes ne génèrent aucun nouvel audio. Pour une génération locale :
+
+```sh
+.venv-podcast/bin/python scripts/generate.py --local --collection kama
+```
+
+L’ajout à Spotify nécessite une troisième émission et la vérification initiale de ce nouveau flux. Les textes intégralement transcrits restent accessibles depuis chaque page ; le lecteur ne démarre pas automatiquement. Référence : [RGAA, médias temporels](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4), [synthèse vocale Gemini](https://ai.google.dev/gemini-api/docs/speech-generation).

@@ -1,4 +1,4 @@
-"""Génération séquentielle des quêtes puis des mythes ; sites et flux indépendants."""
+"""Génération des quêtes, des mythes et de Kama ; pages et flux indépendants."""
 import argparse
 import datetime as dt
 from email.utils import format_datetime
@@ -16,6 +16,7 @@ from audio import prepare_voice, resolve_voice, split_text, voice_and_mix
 from gemini_retry import gemini_call
 from publishing import ROOT, PODCAST, MYTHS, SERIES, ITUNES, build_site, history
 from myths import load_catalog, myth_story
+from kama import generate_kama_story
 from episode_images import create_card, ensure_episode_images
 
 TITLE = PODCAST['title']
@@ -89,7 +90,7 @@ def generate_episode(collection, language, batch_id):
     if collection == 'mythes':
         language = 'Français'
     number = max((ep['number'] for ep in episodes), default=0) + 1
-    prepared = prepare_voice(language)
+    prepared = prepare_voice(language, collection=collection)
     prepared['narration'] = collection
     drafts = ROOT / '.drafts' / collection
     drafts.mkdir(parents=True, exist_ok=True)
@@ -106,6 +107,9 @@ def generate_episode(collection, language, batch_id):
         print('Lecture du catalogue public des mythes…', flush=True)
         catalog, commit = load_catalog()
         data = myth_story(catalog, commit, episodes)
+    elif collection == 'kama':
+        print(f'Écriture de Kama, épisode {number}…', flush=True)
+        data = generate_kama_story(number, episodes, language)
     else:
         print(f'Écriture de l’épisode {number} avec Gemini…', flush=True)
         data = generate_story(number, episodes, language)
@@ -115,10 +119,12 @@ def generate_episode(collection, language, batch_id):
     audio_name = f'ep_{number}.mp3'
     target = ROOT / series['data']
     target.mkdir(exist_ok=True)
-    jingle = ROOT / ('assets/jingle-mythes.mp3' if collection == 'mythes' else 'assets/jingle.mp3')
+    jingle = ROOT / {'hector': 'assets/jingle.mp3', 'mythes': 'assets/jingle-mythes.mp3', 'kama': 'assets/jingle-kama.mp3'}[collection]
     with tempfile.TemporaryDirectory() as temp:
         audio = Path(temp) / audio_name
         duration = voice_and_mix(data['texte'], audio, language, prepared=prepared, cache_dir=drafts, jingle_path=jingle)
+        if collection == 'kama' and duration > 150:
+            raise ValueError('Kama dépasse deux minutes trente. Raccourcir le brouillon avant publication ; audio jamais tronqué.')
         data.update(tts_model=prepared['model'], voice=prepared['voice'], number=number, audio=audio_name,
                     duration=duration, pub_date=format_datetime(dt.datetime.now(dt.timezone.utc)), image=f'ep_{number}.jpg', image_title=data['titre'])
         image = Path(temp) / data['image']
@@ -134,13 +140,13 @@ def generate_episode(collection, language, batch_id):
 
 
 def generate_collections(selection, language, batch_id):
-    collections = ('hector', 'mythes') if selection == 'both' else (selection,)
+    collections = tuple(SERIES) if selection == 'all' else ('hector', 'mythes') if selection == 'both' else (selection,)
     return [generate_episode(collection, language, batch_id) for collection in collections]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--collection', choices=('both', 'hector', 'mythes'), default='both')
+    parser.add_argument('--collection', choices=('both', 'all', 'hector', 'mythes', 'kama'), default='both')
     parser.add_argument('--demo', action='store_true')
     parser.add_argument('--build-only', action='store_true')
     parser.add_argument('--output', type=Path, default=ROOT / 'site')
@@ -183,14 +189,14 @@ def main():
             run_id = os.getenv('GITHUB_RUN_ID', '')
             if run_id:
                 batch_id = 'github-' + run_id
-            elif args.collection == 'both' and batch_file.exists():
+            elif args.collection in ('both', 'all') and batch_file.exists():
                 batch_id = json.loads(batch_file.read_text())['id']
             else:
                 batch_id = 'local-' + str(uuid.uuid4())
-            if args.collection == 'both' and not run_id:
+            if args.collection in ('both', 'all') and not run_id:
                 batch_file.write_text(json.dumps({'id': batch_id}))
             generate_collections(args.collection, language, batch_id)
-            if args.collection == 'both' and not run_id:
+            if args.collection in ('both', 'all') and not run_id:
                 batch_file.unlink(missing_ok=True)
             build_site(ROOT, args.output, url, email, require_cover=not args.local)
     print(f'Site créé dans {args.output}')
