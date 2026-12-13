@@ -78,9 +78,20 @@ class SpeechTests(unittest.TestCase):
             self.skipTest('Installer requirements-audio.txt pour le mixage.')
         narration = AudioSegment.silent(duration=12000)
         self.assertEqual(len(mix_audio(narration)), 15000)
-        self.assertEqual(len(mix_audio(narration, AudioSegment.silent(duration=8000))), 24000)
+        self.assertEqual(len(mix_audio(narration, AudioSegment.silent(duration=8000))), 28000)
         with self.assertRaises(ValueError):
             mix_audio(narration, AudioSegment.silent(duration=1000))
+
+    def test_outro_starts_after_intact_last_words_and_pause(self):
+        from pydub import AudioSegment
+        from pydub.generators import Sine
+        narration = Sine(440).to_audio_segment(duration=4000)
+        jingle = Sine(880).to_audio_segment(duration=8000)
+        result = mix_audio(narration, jingle)
+        # Les dernières paroles doivent rester identiques, sans fondu ni musique.
+        self.assertEqual(result[6000:10000].raw_data, narration.raw_data)
+        self.assertEqual(result[10000:12000].rms, 0)
+        self.assertGreater(result[12000:13000].rms, 0)
 
     def test_mp3_with_jingle_is_decodable(self):
         try:
@@ -101,4 +112,4 @@ class SpeechTests(unittest.TestCase):
             decoded = subprocess.run([encoder, '-v', 'error', '-i', str(output), '-f', 'wav', 'pipe:1'], check=True, capture_output=True)
             with wave.open(io.BytesIO(decoded.stdout), 'rb') as audio:
                 self.assertGreater(len(audio.readframes(24000)), 24000)
-            self.assertEqual(duration, 4)
+            self.assertEqual(duration, 8)

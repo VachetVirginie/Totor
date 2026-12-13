@@ -179,7 +179,7 @@ def audio_segment():
 
 
 def mix_audio(narration, jingle=None):
-    """Entrée/sortie pydub ; la durée inclut toute la narration."""
+    """Conserve la narration intacte, puis deux secondes de pause avant le jingle."""
     AudioSegment = audio_segment()
     if jingle is None:
         return AudioSegment.silent(duration=1000) + narration + AudioSegment.silent(duration=2000)
@@ -188,7 +188,7 @@ def mix_audio(narration, jingle=None):
     music = jingle - 14
     intro = music[:6000].fade_in(500).fade_out(min(2000, len(music)))
     outro = music[:8000].fade_in(1000).fade_out(min(3000, len(music)))
-    return (intro + narration).append(outro, crossfade=min(2000, len(outro), len(narration)))
+    return intro + narration + AudioSegment.silent(duration=2000) + outro
 
 
 def voice_and_mix(text, destination, language, prepared=None, jingle_path=None, cache_dir=None):

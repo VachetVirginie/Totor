@@ -19,3 +19,7 @@ Adopte un débit posé mais fluide. Varie légèrement le rythme : un peu d’é
 ```
 
 Références : [Présentation officielle Quelle Histoire](https://www.quellehistoire.com/application-audio/) ; [génération vocale Gemini](https://ai.google.dev/gemini-api/docs/speech-generation).
+
+## Transition de fin
+
+La narration est conservée intégralement, sans fondu ni chevauchement musical sur ses derniers mots. Une pause de deux secondes sépare la dernière phrase du jingle de sortie. Avec les jingles habituels, cela ajoute quatre secondes au montage précédent : suppression de deux secondes de chevauchement et ajout de deux secondes de pause. Cette règle vaut pour les deux émissions lors des prochaines générations.
