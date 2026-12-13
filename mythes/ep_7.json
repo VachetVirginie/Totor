@@ -1,0 +1,22 @@
+{
+  "titre": "Le marteau caché de Thor",
+  "description": "Dans les vieux récits du Nord, Thor est le dieu du tonnerre. Il est très fort et possède un marteau magique. Quand il part protéger le pays des dieux, son marteau l’accompagne toujours.",
+  "texte": "Dans les vieux récits du Nord, Thor est le dieu du tonnerre. Il est très fort et possède un marteau magique. Quand il part protéger le pays des dieux, son marteau l’accompagne toujours.\n\nUn matin, Thor se réveilla et tendit la main vers sa place habituelle. Elle était vide. Il chercha sous son lit, derrière la porte et même sous la table. « Mon marteau a disparu ! »\n\nIl appela Loki. Cet autre dieu était bien moins fort, mais il savait se renseigner et inventer des ruses. Thor lui montra la place vide. « J’ai regardé partout. Peux-tu m’aider ? »\n\nLoki partit chez les géants. Il y rencontra Thrym, un géant qui aimait beaucoup les grandes fêtes. Thrym avait caché le marteau. Il ne voulait le sortir que le jour où une déesse accepterait de l’épouser.\n\nLoki revint raconter sa découverte. Personne ne voulait du marché du géant. Alors les dieux préparèrent une ruse : Thor irait lui-même à la fête, avec un grand voile. Loki l’accompagnerait et parlerait à sa place.\n\nThor essaya le voile. « On ne voit presque plus mon nez ! — C’est très bien, répondit Loki. Garde-le jusqu’à ce que le marteau arrive. » Ils partirent ensemble vers la maison de Thrym.\n\nLe géant les accueillit devant une longue table. Thor avait très faim après le voyage. Il mangea du pain, puis encore du pain. Thrym ouvrit de grands yeux. Loki se pencha vers lui : « Le voyage a été long. »\n\nLe repas avançait, mais le marteau ne venait toujours pas. Sous la table, Thor remuait un pied. Loki lui posa la main sur le bras. « Encore un peu », souffla-t-il.\n\nEnfin, Thrym se leva. Il revint avec un objet caché sous une serviette. Thor reconnut tout de suite la forme du manche. Le géant déposa le marteau devant lui.\n\nThor ôta son voile et reprit son bien. Thrym resta bouche ouverte. Dans notre version du conte, Loki s’inclina : « La fête était bonne, mais nous devons rentrer ! » Avant que le géant ait trouvé quoi répondre, les deux amis étaient déjà sur le chemin.\n\nThor tenait son marteau contre lui. Loki replia le voile, tout froissé. Au loin, le ciel fit : broum ! Cette fois, Thor n’avait plus besoin de chercher sous son lit.",
+  "language": "fr-FR",
+  "tradition": "nordique",
+  "catalog_id": "thor-et-le-marteau",
+  "catalog_commit": "bb32907e7ba2ff50488593aa9ded1cdf0821d6ae",
+  "catalog_repo": "VachetVirginie/petits-mythes",
+  "collection": "mythes",
+  "batch_id": "github-49074785159",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "number": 7,
+  "audio": "ep_7.mp3",
+  "duration": 139,
+  "pub_date": "Sun, 13 Dec 2026 06:34:26 +0000",
+  "image": "ep_7.jpg",
+  "image_title": "Le marteau caché de Thor",
+  "image_kind": "show-cover",
+  "image_cover_hash": "b41af65e66edb8063f8957dc31f3bbebede5919b913014e734caded2e15ff153"
+}
