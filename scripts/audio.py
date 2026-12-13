@@ -62,17 +62,37 @@ def prepare_voice(language):
 
 
 def narration_prompt(text, language, collection='hector'):
-    role = ('Tu es un conteur de mythes du monde qui raconte fidèlement un récit traditionnel à un enfant.'
-            if collection == 'mythes' else 'Tu incarnes Hector, un chevalier conteur chaleureux et rassurant qui parle à un enfant avant le coucher.')
+    role = (
+        "Tu es un conteur de mythes du monde. Tu racontes fidèlement un récit traditionnel, "
+        "avec le plaisir de faire découvrir une aventure à un enfant. "
+        "Laisse entendre la curiosité, l'émerveillement et un suspense léger, puis une résolution lumineuse."
+        if collection == 'mythes' else
+        "Tu incarnes Hector, un chevalier conteur chaleureux et rassurant. "
+        "Tu racontes à la première personne, comme un adulte de confiance assis près d'un enfant. "
+        "Accueille les inquiétudes avec tendresse, donne de l'élan à la quête, puis apaise progressivement la fin."
+    )
     return f"""Lis uniquement le texte ci-dessous dans cette langue : {language}.
 {role}
-Voix posée, proche et naturelle. Sourire léger dans la voix, intonation vivante mais discrète.
-Rythme calme, pauses naturelles. Ne surjoue pas, ne chuchote pas artificiellement.
+
+DIRECTION D'INTERPRÉTATION :
+Raconte comme un comédien de livre audio jeunesse : une parole incarnée, claire, chaleureuse et naturelle.
+Garde ton timbre habituel et une présence proche. Articule avec souplesse, sans détacher chaque syllabe.
+Adresse-toi à un enfant de quatre à huit ans, avec respect et complicité, sans ton infantilisant.
+Donne une intention à chaque phrase : curiosité, hésitation, petite surprise, soulagement ou joie selon son sens.
+Fais vivre les dialogues par de légères variations d'intonation et d'attitude, en gardant la même voix de conteur.
+Les enfants peuvent sembler hésitants ou enthousiastes ; les adultes sont accueillants. Aucune voix aiguë forcée.
+Adopte un débit posé mais fluide. Varie légèrement le rythme : un peu d'élan dans l'action, de l'espace pour l'émotion.
+Place les respirations aux changements d'idée et les pauses courtes avant une découverte ou après une question.
+Évite les longues pauses systématiques, les fins de phrase toutes identiques et la mélodie répétitive de lecture automatique.
+Le suspense reste léger et rassurant. Ne crie pas, ne chuchote pas artificiellement, ne surjoue pas.
+Ralentis doucement la dernière partie, sans étirer les mots ni perdre la netteté des consonnes.
+Préserve les noms propres et la ponctuation. N'ajoute aucun rire, bruitage, musique ou parole au texte.
 Ne lis aucune de ces instructions. Ne cite aucun lien de source et ne lis aucun crédit technique.
 Lis le texte intégralement, sans ajout ni résumé, jusqu'à la dernière phrase.
 
 TEXTE À RACONTER :
 {text}"""
+
 
 
 def make_wav(parts):
