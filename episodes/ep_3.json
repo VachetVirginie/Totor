@@ -14,8 +14,9 @@
   "audio": "ep_3.mp3",
   "duration": 135,
   "pub_date": "Fri, 11 Dec 2026 14:33:04 +0000",
-  "image": "ep_3.jpg",
+  "image": "ep_3-illustration-v2.jpg",
   "image_title": "La lanterne de verre sur le chemin de ronde",
-  "image_kind": "show-cover",
-  "image_cover_hash": "0d02e7c317f5d725186869add42b81f0c14a8e570eca7a26d4a33614c615e164"
+  "image_kind": "illustration",
+  "image_origin": "Illustration fournie par la créatrice",
+  "image_reference": "docs/illustrations-fournies.md"
 }

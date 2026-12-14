@@ -165,3 +165,14 @@ Dans Actions, choisir `kama` pour une aventure de Kama ou `all` pour les trois �
 ```
 
 L’ajout à Spotify nécessite une troisième émission et la vérification initiale de ce nouveau flux. Les textes intégralement transcrits restent accessibles depuis chaque page ; le lecteur ne démarre pas automatiquement. Référence : [RGAA, médias temporels](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4), [synthèse vocale Gemini](https://ai.google.dev/gemini-api/docs/speech-generation).
+
+
+## Bibliothèque et espace Spotify
+
+La bibliothèque permet de rechercher un titre, de filtrer par émission et d’ouvrir un lecteur avec transcription, réglage de taille du texte et mode nuit. Les contrôles natifs audio n’ont pas de lecture automatique ; lorsqu’un lecteur démarre, les autres se mettent en pause. Le contenu et les liens de téléchargement fonctionnent sans JavaScript.
+
+L’espace `spotify/` regroupe les trois flux RSS, les métadonnées des émissions et les éléments de chaque épisode. Les boutons de copie utilisent le presse-papiers ; si son accès est refusé, le champ est sélectionné et une instruction de copie est annoncée. Chaque épisode dispose d’une archive ZIP contenant audio, miniature si disponible, titre, description et texte intégral. Les archives sont reconstruites dans `site/` et ne sont pas versionnées. Aucun identifiant ou accès au compte Spotify n’est nécessaire pour ces exports.
+
+Le HTML des pages est centralisé dans `scripts/site_ui.py`, les styles et interactions progressives dans `web/site.css` et `web/site.js`. Le générateur RSS conserve les URL et les GUID existants. Les champs sont échappés avant insertion HTML et les ZIP ne contiennent que les fichiers éditoriaux prévus.
+
+Mesures d’accessibilité : titres hiérarchisés, labels visibles, annonces de copie et de résultats, navigation clavier et focus visible, transcription intégrale, absence d’autoplay, mise en page responsive et respect de la réduction des animations. Ces mesures ne constituent pas un audit complet RGAA. Références officielles : [RGAA](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/), [W3C : labels de formulaires](https://www.w3.org/WAI/tutorials/forms/labels/), [W3C : transcription audio](https://www.w3.org/WAI/media/av/transcripts/).

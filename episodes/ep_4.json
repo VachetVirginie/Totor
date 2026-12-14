@@ -14,8 +14,9 @@
   "audio": "ep_4.mp3",
   "duration": 125,
   "pub_date": "Fri, 11 Dec 2026 15:13:50 +0000",
-  "image": "ep_4.jpg",
+  "image": "ep_4-illustration-v2.jpg",
   "image_title": "Le pinceau de bois pour la fresque du verger",
-  "image_kind": "show-cover",
-  "image_cover_hash": "0d02e7c317f5d725186869add42b81f0c14a8e570eca7a26d4a33614c615e164"
+  "image_kind": "illustration",
+  "image_origin": "Illustration fournie par la créatrice",
+  "image_reference": "docs/illustrations-fournies.md"
 }

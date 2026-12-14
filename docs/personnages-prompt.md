@@ -1,3 +1,13 @@
+# Référence visuelle actuelle — Hector & Braise
+
+La nouvelle référence maîtresse est `assets/hector-braise-reference.png`, fournie par la créatrice dans le dossier Braise. Elle remplace la précédente direction peinte comme référence pour les prochaines images.
+
+Style actuel : illustration BD jeunesse en deux dimensions, contours sombres épais, couleurs franches, fond bordeaux, grandes expressions complices et lettrage crème lisible. Hector garde ses cheveux châtains ondulés, sa barbe courte, sa cape bleue et son armure arrondie. Braise est un petit dragon orange cuivré, ventre crème, grandes oreilles, deux cornes ivoire, ailes orange et expression joyeuse. Conserver précisément les visages et les costumes de la nouvelle référence.
+
+Pour une prochaine image, joindre la référence maîtresse et demander une nouvelle scène liée à l’épisode, en reprenant les personnages et le style de cette référence. Le prompt seul ne garantit pas la cohérence : comparer le résultat à l’image. Les fichiers d’origine des nouvelles images sont identifiés dans `docs/illustrations-fournies.md`.
+
+## Ancienne direction conservée pour historique
+
 # Référence visuelle — Hector & Braise
 
 ## Fichiers à réutiliser

@@ -23,8 +23,8 @@ SERIES = {
              'feed': 'kama/feed.xml', 'cover': 'assets/cover-kama.jpg', 'meta': KAMA,
              'intro': 'Les petites aventures d’un très grand héros de trois ans et demi.'},
 }
-CSS = '''body{font:1.1rem/1.65 system-ui,sans-serif;background:#faf6ed;color:#26382d;max-width:52rem;margin:auto;padding:1.5rem}a{color:#245e42}a:focus-visible,summary:focus-visible,audio:focus-visible{outline:3px solid #7d370c;outline-offset:4px}article,.collection{border-top:1px solid #69786d;padding:1.5rem 0}audio{width:100%}summary{cursor:pointer}img{max-width:100%;height:auto}.skip{position:absolute;left:-10000px}.skip:focus{position:static}nav{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}.meta{font-size:.95rem}'''
 esc = html.escape
+from site_ui import layout, audio_html, reader_body, collection_body, home_body, build_spotify, cover_path
 
 
 def history(root, collection='hector'):
@@ -38,23 +38,6 @@ def history(root, collection='hector'):
     if len({ep['number'] for ep in episodes}) != len(episodes):
         raise ValueError('Numéros d’épisode dupliqués.')
     return sorted(episodes, key=lambda e: e['number'], reverse=True)
-
-
-def layout(title, body, prefix='', current=None):
-    nav = f'<a href="{prefix}index.html">Accueil</a>'
-    for key, series in SERIES.items():
-        selected = ' aria-current="page"' if current == key else ''
-        nav += f'<a href="{prefix}{series["page"]}/index.html"{selected}>{esc(series["meta"]["title"])}</a>'
-    return f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)}</title><style>{CSS}</style></head>
-<body><a class="skip" href="#contenu">Aller au contenu</a><header><nav aria-label="Collections">{nav}</nav></header><main id="contenu" tabindex="-1">{body}</main><footer><p>Voix générées avec des outils d’intelligence artificielle. Transcription disponible pour chaque épisode.</p></footer></body></html>'''
-
-
-def audio_html(episode, audio_url):
-    return f'''<audio controls preload="metadata" src="{esc(audio_url)}" aria-label="Écouter : {esc(episode['titre'])}"><a href="{esc(audio_url)}">Télécharger l’audio</a></audio><p><a href="{esc(audio_url)}">Télécharger cet épisode</a></p>'''
-
-
-def cover_html(root, series, prefix):
-    return f'<img src="{prefix}{series["cover"]}" width="240" height="240" alt="">' if (root / series['cover']).exists() else ''
 
 
 def validate_cover(path):
@@ -89,11 +72,10 @@ def build_collection(root, output, url, email, key, require_cover):
         ET.SubElement(owner, f'{{{ITUNES}}}name').text = meta['author']
         ET.SubElement(owner, f'{{{ITUNES}}}email').text = email
     if (root / series['cover']).exists():
-        ET.SubElement(channel, f'{{{ITUNES}}}image', href=f'{url}/{series["cover"]}')
+        ET.SubElement(channel, f'{{{ITUNES}}}image', href=f'{url}/{cover_path(root, series)}')
     category = ET.SubElement(channel, f'{{{ITUNES}}}category', text='Kids & Family')
     ET.SubElement(category, f'{{{ITUNES}}}category', text='Stories for Kids')
-    cards = []
-    for ep in episodes:
+    for index, ep in enumerate(episodes):
         audio = root / series['data'] / ep['audio']
         audio_url = f'{url}/{series["audio"]}/{ep["audio"]}'
         page_url = f'{url}/{series["page"]}/episode-{ep["number"]}.html'
@@ -107,25 +89,21 @@ def build_collection(root, output, url, email, key, require_cover):
         for tag, value in {'duration': str(ep['duration']), 'explicit': 'false', 'episode': str(ep['number'])}.items():
             ET.SubElement(item, f'{{{ITUNES}}}{tag}').text = value
         shutil.copy2(audio, audio_folder / ep['audio'])
-        image_html = ''
         if ep.get('image'):
             if not re.fullmatch(r'ep_[0-9]+(?:-[a-z0-9-]+)?\.jpg', ep['image']):
                 raise ValueError('Nom d’image d’épisode invalide.')
             image = root / series['data'] / ep['image']
             shutil.copy2(image, audio_folder / image.name)
             ET.SubElement(item, f'{{{ITUNES}}}image', href=f'{url}/{series["audio"]}/{image.name}')
-            image_html = f'<img src="../{series["audio"]}/{image.name}" width="200" height="200" alt="">'
 
         transcript = root / series['data'] / f'ep_{ep["number"]}.txt'
         if transcript.exists():
             shutil.copy2(transcript, audio_folder / transcript.name)
-        audio_relative = f'../{series["audio"]}/{ep["audio"]}'
-        tradition = f'<p class="meta">Tradition {esc(ep["tradition"])}.</p>' if ep.get('tradition') else ''
-        transcription = ''.join(f'<p>{esc(p)}</p>' for p in ep['texte'].split('\n') if p.strip())
-        cards.append(f'''<article id="episode-{ep['number']}" lang="{esc(ep['language'])}"><h2><a href="episode-{ep['number']}.html">{esc(ep['titre'])}</a></h2><p>Épisode {ep['number']}</p>{image_html}<p class="episode-description">{esc(ep.get('description', ''))}</p>{tradition}{audio_html(ep, audio_relative)}<details><summary>Lire la transcription</summary>{transcription}</details></article>''')
-        body = f'''<article lang="{esc(ep['language'])}"><h1>{esc(ep['titre'])}</h1>{image_html}<p>{esc(ep.get('description', ''))}</p>{tradition}{audio_html(ep, audio_relative)}<section aria-labelledby="transcription"><h2 id="transcription">Transcription</h2>{transcription}</section></article><p><a href="index.html">Tous les épisodes de cette collection</a></p>'''
+        older = episodes[index + 1] if index + 1 < len(episodes) else None
+        newer = episodes[index - 1] if index > 0 else None
+        body = reader_body(ep, series, key, older, newer)
         (page_folder / f'episode-{ep["number"]}.html').write_text(layout(ep['titre'], body, '../'), encoding='utf-8')
-    body = f'''{cover_html(root, series, '../')}<h1>{esc(meta['title'])}</h1><p>{esc(meta['description'])}</p><p><a href="../{series['feed']}">S’abonner au flux RSS de cette collection</a></p>{''.join(cards) or '<p>Le premier épisode arrive bientôt.</p>'}'''
+    body = collection_body(root, series, key, episodes)
     (page_folder / 'index.html').write_text(layout(meta['title'], body, '../', key), encoding='utf-8')
     ET.indent(rss)
     ET.ElementTree(rss).write(output / series['feed'], encoding='utf-8', xml_declaration=True)
@@ -144,14 +122,11 @@ def build_site(root, output, url, email='', require_cover=False):
         jingle = root / 'assets' / filename
         if jingle.exists():
             shutil.copy2(jingle, output / 'assets' / filename)
-    summaries = []
-    for key, series in SERIES.items():
-        episodes = build_collection(root, output, url, email, key, require_cover)
-        latest = '<p>Premier épisode à venir.</p>'
-        if episodes:
-            episode = episodes[0]
-            thumbnail = f'<img src="{series["audio"]}/{episode["image"]}" width="200" height="200" alt="">' if episode.get('image') else ''
-            latest = f'<article><p class="meta">Dernier épisode</p><h3><a href="{series["page"]}/episode-{episode["number"]}.html">{esc(episode["titre"])}</a></h3>{thumbnail}<p class="episode-description">{esc(episode.get("description", ""))}</p></article>'
-        summaries.append(f'''<section class="collection"><h2><a href="{series['page']}/index.html">{esc(series['meta']['title'])}</a></h2>{cover_html(root, series, '')}<p>{esc(series['meta']['description'])}</p>{latest}<p><a href="{series['page']}/index.html">Écouter les histoires</a> · <a href="{series['feed']}">Flux RSS</a></p></section>''')
-    (output / 'index.html').write_text(layout('Les histoires du soir', '<h1>Les histoires du soir</h1><p>Trois collections pour explorer, rire, rêver et grandir à son rythme.</p>' + ''.join(summaries)), encoding='utf-8')
+    for filename in ('site.css', 'site.js'):
+        shutil.copy2(ROOT / 'web' / filename, output / 'assets' / filename)
+    all_episodes = {}
+    for key in SERIES:
+        all_episodes[key] = build_collection(root, output, url, email, key, require_cover)
+    (output / 'index.html').write_text(layout('La bibliothèque', home_body(root, SERIES, all_episodes), current='home'), encoding='utf-8')
+    build_spotify(root, output, url, SERIES, all_episodes)
     (output / '.nojekyll').touch()

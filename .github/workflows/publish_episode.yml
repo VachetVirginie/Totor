@@ -33,7 +33,7 @@ on:
         required: false
   push:
     branches: [main]
-    paths: ['episodes/**', 'mythes/**', 'kama/**', 'kama.json', 'mythes.json', 'assets/**', 'docs/**', 'scripts/**', 'podcast.json', 'requirements*.txt', '.github/workflows/**']
+    paths: ['episodes/**', 'mythes/**', 'kama/**', 'kama.json', 'mythes.json', 'assets/**', 'docs/**', 'scripts/**', 'web/**', 'podcast.json', 'requirements*.txt', '.github/workflows/**']
   schedule:
     - cron: '0 7 * * 3'
 permissions:
