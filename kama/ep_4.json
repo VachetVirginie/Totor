@@ -1,0 +1,21 @@
+{
+  "titre": "Kama et l’étoile de Noël à l’envers",
+  "description": "Les décorations de Noël sortent des cartons et Kama se nomme chef des étoiles. Entre une guirlande récalcitrante et un sapin très chatouilleux, son grand projet réserve quelques surprises !",
+  "objet": "une étoile en carton doré",
+  "problematique": "Faire à sa manière et accepter de demander de l’aide",
+  "texte": "Les cartons de Noël sont ouverts dans le salon.\nKama plonge le nez dans une boîte.\n— Ça sent les étoiles !\nMia, sa chienne shiba, renifle le couvercle. Hijo, le chat noir, préfère le carton vide.\n\nKama sort des flocons en papier, des boules légères et une étoile dorée.\n— Attends, attends, attends… J’ai une idée de super Kama !\nAujourd’hui, je suis le chef des étoiles.\n\nIl pose une boule sur une branche basse. Elle tient !\nMais la guirlande s’est transformée en gros nœud.\nKama tire un petit bout. Le nœud grossit.\n— C’est un spaghetti de Noël.\n\nUn adulte s’assied près de lui.\nEnsemble, ils déroulent la guirlande doucement, boucle après boucle.\nKama accroche le dernier morceau à sa hauteur.\n— Les spaghettis, c’est meilleur dans une assiette.\n\nReste l’étoile dorée. La cime est trop haute.\nKama regarde sa petite chaise, puis secoue la tête.\n— J’ai besoin d’un grand bras.\nL’adulte place l’étoile tout en haut, pendant que Kama guide depuis le sol.\n— Un peu par là… Voilà !\n\nKama recule pour admirer le sapin.\nL’étoile penche. Sa plus grande pointe regarde en bas.\n— Elle fait le poirier. C’est Noël pour elle aussi !\n\nDans le carton, Hijo agite une patte. Une boule en papier roule près de lui.\nKama éclate de rire.\n— Et notre cadeau a des moustaches !\n\nPetite aventure terminée. Grande idée pour demain !",
+  "language": "fr-FR",
+  "editorial_origin": "Rédaction originale pour les aventures demandées",
+  "collection": "kama",
+  "batch_id": "kama-special-20261214-4",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Puck",
+  "number": 4,
+  "audio": "ep_4.mp3",
+  "duration": 106,
+  "pub_date": "Mon, 14 Dec 2026 12:40:48 +0000",
+  "image": "ep_4-illustration.jpg",
+  "image_title": "Kama et l’étoile de Noël à l’envers",
+  "image_kind": "illustration",
+  "image_prompt": "docs/kama/episode-4-prompt.txt"
+}

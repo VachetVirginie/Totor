@@ -1,0 +1,21 @@
+{
+  "titre": "Kama et les lutins du grand bazar",
+  "description": "Ce matin, les chaussettes ont changé de place et les doudous font la queue dans la cuisine. Deux petits lutins farceurs auraient-ils élu domicile chez Kama ? Une enquête très rigolote commence !",
+  "objet": "des chaussettes transformées en bonnets de doudous",
+  "problematique": "Rire d’une petite surprise et ranger en jouant",
+  "texte": "Ce matin, quelque chose cloche dans la maison de Kama.\nSon ours porte une chaussette sur la tête.\nLe lapin aussi.\nEt le dinosaure a mis deux bonnets, un sur chaque patte.\n— Quelqu’un prépare des doudous pour la neige !\n\nPrès du canapé, deux petits lutins en tissu sont assis.\nL’un a un bonnet vert. L’autre, un bonnet rouge.\nKama les appelle Pistache et Pompon.\n\nMia renifle un coussin. Hijo observe depuis son panier.\n— Attends, attends, attends… J’ai une idée de super Kama !\nIl faut suivre la piste des farces.\n\nDans la cuisine, les doudous font la queue devant une assiette vide.\nAu salon, trois voitures attendent dans les chaussons.\n— Un parking pour les orteils !\nKama regarde les lutins.\nIls ne bougent pas. Mais leurs sourires ont l’air très occupés.\n\nIl imagine leur réunion secrète.\n— Pompon, où range-t-on les voitures ?\n— Dans les chaussons, évidemment !\nKama rit si fort que Mia relève les oreilles.\n\nPour sa dernière mission, il organise le concours du rangement rigolo.\nLes voitures retournent au garage. Les doudous retrouvent leur panier. Les chaussettes quittent les têtes.\nEnfin… presque toutes.\n\nKama pose deux chaussettes près des lutins.\n— À votre tour d’avoir les pieds au chaud !\nPuis il aperçoit son reflet dans la vitre.\nUne chaussette dépasse de sa poche.\n— Oh ! Je crois qu’ils recrutent un troisième lutin.\n\nPetite aventure terminée. Grande idée pour demain !",
+  "language": "fr-FR",
+  "editorial_origin": "Rédaction originale pour les aventures demandées",
+  "collection": "kama",
+  "batch_id": "kama-special-20261214-5",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Puck",
+  "number": 5,
+  "audio": "ep_5.mp3",
+  "duration": 91,
+  "pub_date": "Mon, 14 Dec 2026 12:42:30 +0000",
+  "image": "ep_5-illustration.jpg",
+  "image_title": "Kama et les lutins du grand bazar",
+  "image_kind": "illustration",
+  "image_prompt": "docs/kama/episode-5-prompt.txt"
+}

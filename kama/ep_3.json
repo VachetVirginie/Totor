@@ -1,0 +1,21 @@
+{
+  "titre": "Kama et le lion qui faisait la sieste",
+  "description": "Au zoo, Kama veut entendre le grand rugissement du lion. Mais le roi des animaux préfère dormir… Il faudra une idée de super Kama pour transformer cette visite en aventure !",
+  "objet": "le plan du zoo",
+  "problematique": "Accepter qu’une découverte ne se passe pas comme prévu",
+  "texte": "Aujourd’hui, Kama va au zoo. Il a mille questions.\n— Les girafes mangent-elles les nuages ?\n\nDevant leur enclos, une girafe attrape tranquillement des feuilles.\nKama lève le menton.\n— Elle doit avoir une très grande écharpe.\n\nSur le plan du zoo, il repère le lion.\n— Lui, il fait un rugissement énorme !\nKama rejoint le point d’observation avec le groupe. Il reste derrière la barrière.\nLe lion est là, allongé dans l’herbe.\nIl dort.\n\nKama attend. Une oreille remue. Puis plus rien.\n— Il a oublié son rôle de lion ?\nUne soigneuse explique que les lions se reposent longtemps.\nKama fronce son petit nez.\nIl avait préparé ses oreilles pour un grand rugissement.\n\n— Attends, attends, attends… J’ai une idée de super Kama !\nIl ouvre son plan comme un livre de missions.\n— Nous allons devenir des explorateurs du tout petit bruit.\n\nIl écoute sans appeler le lion.\nUn oiseau pépie. Des feuilles froissent. Une goutte tombe dans un bassin.\nKama lève doucement un doigt à chaque découverte.\nTrois bruits ! Le zoo raconte une autre histoire.\n\nSoudain, le lion ouvre sa gueule.\nKama retient son souffle.\nUn rugissement ?\nNon. Un immense bâillement.\nKama bâille aussi, sans le vouloir.\n— Oh ! Son super-pouvoir, c’est de donner envie de dormir !\n\nIl replie son plan. Le lion referme les yeux.\nMission accomplie, sans réveiller personne.\n\nPetite aventure terminée. Grande idée pour demain !",
+  "language": "fr-FR",
+  "editorial_origin": "Rédaction originale pour les aventures demandées",
+  "collection": "kama",
+  "batch_id": "kama-special-20261214-3",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Puck",
+  "number": 3,
+  "audio": "ep_3.mp3",
+  "duration": 99,
+  "pub_date": "Mon, 14 Dec 2026 12:39:31 +0000",
+  "image": "ep_3-illustration.jpg",
+  "image_title": "Kama et le lion qui faisait la sieste",
+  "image_kind": "illustration",
+  "image_prompt": "docs/kama/episode-3-prompt.txt"
+}
