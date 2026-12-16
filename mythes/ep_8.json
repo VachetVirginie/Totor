@@ -1,0 +1,22 @@
+{
+  "titre": "Chang’e et la fenêtre de la lune",
+  "description": "Dans un ancien conte chinois, Chang’e vivait avec Hou Yi, son mari, près d’un village. Hou Yi était un archer : il savait lancer ses flèches très loin. Chang’e, elle, connaissait les chemins entre leur maison, la rivière et les jardins.",
+  "texte": "Dans un ancien conte chinois, Chang’e vivait avec Hou Yi, son mari, près d’un village. Hou Yi était un archer : il savait lancer ses flèches très loin. Chang’e, elle, connaissait les chemins entre leur maison, la rivière et les jardins.\n\nAprès une grande aventure, Hou Yi avait reçu une potion merveilleuse. Celui qui la buvait pouvait quitter la terre pour vivre dans le ciel. Il la rapporta chez lui et la confia à Chang’e. Puis il dut partir.\n\nChang’e regardait parfois le petit récipient. Elle se demandait à quoi ressemblait le ciel de près. Un jour, elle but la potion. Il en existait plusieurs sortes d’histoires ; dans celle-ci, Chang’e découvrit trop tard tout ce que la magie allait changer.\n\nSes pieds quittèrent le sol. Elle essaya de se retenir au bord de la fenêtre, mais elle montait déjà. « Oh ! » Le toit de la maison devint tout petit. Plus bas, la rivière brillait comme un fil.\n\nChang’e suivit des yeux la boucle de la rivière près de chez elle. Elle voulait pouvoir reconnaître sa maison, même de très loin. Elle monta encore, jusqu’à la lune.\n\nLà-haut se trouvait un palais silencieux. Un lapin s’approcha à petits bonds. C’était le lapin de la Lune, que les conteurs imaginent souvent près de Chang’e. Il la regarda, puis se dirigea vers une fenêtre.\n\nChang’e le suivit. De cette fenêtre, elle aperçut la terre. Elle chercha le fleuve brillant et reconnut sa boucle. Elle s’assit longtemps sans parler. Le lapin resta près d’elle.\n\nQuand Hou Yi rentra, il trouva la maison vide. Il appela Chang’e dans le jardin et sur le chemin de la rivière. Puis il leva les yeux vers la lune et pensa à elle.\n\nLe soir où elle fut toute ronde, il sortit une petite table. Il y posa des fruits et des gâteaux, comme s’il préparait une place pour Chang’e. Des voisins vinrent s’asseoir avec lui.\n\nUn enfant regarda les gâteaux, puis la lune. « Est-ce qu’elle peut nous voir ? » demanda-t-il. Hou Yi resta un moment silencieux. « Nous pouvons lui dire bonsoir », répondit-il.\n\nL’enfant leva la main vers la lumière. Très loin, dans notre conte, Chang’e regardait la même terre, avec le lapin à côté d’elle. Elle chercha la boucle du fleuve. Puis elle leva la main à son tour.",
+  "language": "fr-FR",
+  "tradition": "chinoise",
+  "catalog_id": "chang-e-et-la-lune",
+  "catalog_commit": "4252e39bfc3a81fb8106a42d634a179b397d6259",
+  "catalog_repo": "VachetVirginie/petits-mythes",
+  "collection": "mythes",
+  "batch_id": "github-49863169101",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "number": 8,
+  "audio": "ep_8.mp3",
+  "duration": 148,
+  "pub_date": "Wed, 16 Dec 2026 17:48:59 +0000",
+  "image": "ep_8.jpg",
+  "image_title": "Chang’e et la fenêtre de la lune",
+  "image_kind": "show-cover",
+  "image_cover_hash": "b41af65e66edb8063f8957dc31f3bbebede5919b913014e734caded2e15ff153"
+}
