@@ -1,0 +1,20 @@
+{
+  "titre": "Kama et le grand vol des biscuits",
+  "description": "Kama mène l'enquête pour retrouver le coupable qui a osé croquer les biscuits du goûter. Une aventure pleine de miettes et de déductions farfelues !",
+  "objet": "un voleur de biscuits couvert de miettes",
+  "problematique": "Trouver qui a mangé le biscuit sans permission tout en enquêtant dans la cuisine",
+  "texte": "Kama fronce les sourcils devant l’assiette vide. Il reste seulement une miette solitaire sur la table de la cuisine. Le petit garçon de trois ans et demi pose ses mains sur ses hanches. Attends, attends, attends… J’ai une idée de super Kama ! Dans son imagination, Kama devient le grand détective des étoiles, chargé de traquer le terrible monstre glouton qui vole les douceurs. Mia la shiba rousse se transforme en chienne pisteuse aux oreilles attentives et Hijo le chat noir en sage gardien des ombres. Avec sa loupe invisible, Kama suit la piste des miettes qui mène tout droit vers le canapé du salon. Oh là là, le coupable laisse des traces évidentes partout. Kama pointe son doigt vers le chat noir qui baille tranquillement en faisant semblant de dormir. Hijo, tu es l’ouragan des biscuits, avoue-le tout de suite, déclare le petit garçon avec aplomb. Le chat noir se contente de remuer doucement la queue, l’air totalement innocent. C’est alors qu’un bruit suspect attire l’attention du super détective derrière les coussins moelleux. Un petit bruit de mastication très discret. Kama s’approche à pas de loup, écarte les coussins et découvre un autre petit garçon qui rigole avec la bouche pleine de chocolat. C’était le petit frère caché. Petite aventure terminée. Grande idée pour demain !",
+  "language": "fr-FR",
+  "collection": "kama",
+  "batch_id": "github-50310166685",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Puck",
+  "number": 7,
+  "audio": "ep_7.mp3",
+  "duration": 82,
+  "pub_date": "Fri, 18 Dec 2026 13:59:42 +0000",
+  "image": "ep_7.jpg",
+  "image_title": "Kama et le grand vol des biscuits",
+  "image_kind": "show-cover",
+  "image_cover_hash": "6f0f8f7fd5e534e037e04b2c15b7cdc12872cfb2ef0ffa19c5069c50b1e2808c"
+}
