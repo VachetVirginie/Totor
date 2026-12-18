@@ -1,0 +1,21 @@
+{
+  "titre": "La petite étoile de feutre",
+  "description": "Une petite fille a égaré son insigne préféré juste avant le grand spectacle du village. Hector et Braise partent à sa recherche pour l'aider à surmonter sa timidité.",
+  "compagnon": "Braise",
+  "objet": "une petite étoile de feutre",
+  "problematique": "Surmonter sa timidité et accepter de parler fort pour trouver sa place au milieu des autres",
+  "texte": "Toc, toc. Entre, petit voyageur. Installe-toi bien au chaud sur le tapis moelleux du donjon. Dehors, la nuit recouvre le verger de Clairétoile de son grand manteau bleu, et les étoiles s'allument une à une dans le ciel. Pose ta tête, respire doucement et écoute. Ce soir, une petite fille prénommée Jade est venue jusqu'à ma porte en retenant ses larmes. Elle tenait dans sa main une petite étoile de feutre jaune, un accessoire précieux qu'elle devait porter pour le spectacle du village. Mais voilà qu'en courant dans la prairie, la petite étoile de feutre a glissé de sa poche et s'est perdue dans les hautes herbes. Jade n'osait pas le dire à ses parents par peur de les décevoir, et elle tremblait à l'idée de parler devant tout le monde. Je lui ai promis de l'aider à retrouver son étoile, et Braise a tout de suite voulu venir avec nous. Mon fidèle dragon aux écailles cuivrées a déployé ses ailes souples pour nous éclairer le chemin d'une douce lueur dorée. Nous avons cherché près du grand chêne, puis le long du petit ruisseau, en écartant délicatement les brins d'herbe. Braise soufflait un tout petit peu de chaleur pour réchauffer les mains froides de Jade. Au bout de quelques minutes, la petite étoile de feutre est apparue, accrochée à une branche de ronce. Jade l'a prise contre son cœur, mais elle sentait encore un gros poids dans sa poitrine. Elle avait peur de monter sur scène et d'oublier son rôle. Je me suis accroupi près d'elle, sans la brusquer, et je lui ai rappelé qu'il n'y a pas de mal à avoir le trac. Avec l'aide de Braise, nous avons répété une petite phrase de courage, juste un mot à la fois, en respirant profondément. Jade a compris qu'elle pouvait demander à sa maman de rester tout près des coulisses pour se sentir rassurée. Ensemble, nous sommes rentrés au château. J'ai déposé la petite étoile de feutre dans le grand coffre du donjon, en sécurité pour la nuit. Jade a retrouvé le sourire, même si son petit cœur battait encore un tout petit peu plus vite que d'habitude, ce qui est bien normal. Maintenant, ferme les yeux, petit voyageur. La quête est terminée, et le château veille sur tes rêves. Dors bien.",
+  "language": "fr-FR",
+  "collection": "hector",
+  "batch_id": "github-50309227859",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "number": 10,
+  "audio": "ep_10.mp3",
+  "duration": 138,
+  "pub_date": "Fri, 18 Dec 2026 13:54:42 +0000",
+  "image": "ep_10.jpg",
+  "image_title": "La petite étoile de feutre",
+  "image_kind": "show-cover",
+  "image_cover_hash": "9f5c3c9c5ee754286a4526fc4ed912547c596e4dc82855ea1a0d39c7d6950ffa"
+}

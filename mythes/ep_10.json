@@ -1,0 +1,22 @@
+{
+  "titre": "La première chanson d’Hermès",
+  "description": "Chez les dieux de la Grèce ancienne, un bébé venait de naître. Il s’appelait Hermès. Sa maman, Maïa, vivait à l’abri dans une grotte. Elle pensait que son petit allait dormir longtemps, comme tous les bébés.",
+  "texte": "Chez les dieux de la Grèce ancienne, un bébé venait de naître. Il s’appelait Hermès. Sa maman, Maïa, vivait à l’abri dans une grotte. Elle pensait que son petit allait dormir longtemps, comme tous les bébés.\n\nMais Hermès était un petit dieu très curieux. Plus tard, il porterait les messages des autres dieux. Pour le moment, il voulait surtout découvrir ce qu’il y avait dehors.\n\nPendant que Maïa se reposait, il se glissa jusqu’à l’entrée. Sur le chemin, il trouva une carapace de tortue. Il la retourna, la tapota et écouta. « Toc ! » Le son résonnait à l’intérieur.\n\nHermès eut envie d’en faire un instrument. Dans cette version du conte, il fixa des cordes sur la carapace. Il pinça la première. « Ding ! » Il en pinça une autre. « Dong ! » Il recommença jusqu’à retrouver les deux sons.\n\nTout content de son invention, il se promena encore. Il aperçut des vaches et les fit marcher avec lui. Elles appartenaient à son grand frère Apollon, le dieu de la musique. Hermès les avait emmenées sans lui demander.\n\nQuand Apollon découvrit leur absence, il suivit les traces. Elles le menèrent jusqu’à la grotte de Maïa. « Hermès ! Où sont mes vaches ? » demanda-t-il.\n\nHermès se fit tout petit. Il n’avait pas pensé que son frère les chercherait. « Elles sont un peu plus loin », répondit-il enfin. Il promit de le conduire jusqu’à elles.\n\nAvant de partir, il prit son nouvel instrument. Une corde sonna sous ses doigts. Apollon s’arrêta. « Qu’est-ce que c’est ? — Je l’ai fabriqué. Cela s’appelle une lyre. » Hermès rejoua ses deux notes.\n\nApollon aimait toutes les musiques. Il se rapprocha et s’assit. « Est-ce que je peux essayer ? » Hermès lui tendit la lyre et lui montra comment retirer doucement son doigt de la corde.\n\nLe son d’Apollon était plus léger. Hermès essaya de l’imiter. Puis ils jouèrent chacun leur tour, en se regardant pour savoir quand commencer.\n\nHermès offrit la lyre à son frère. Ensemble, ils allèrent retrouver les vaches. Apollon jouait quelques notes en marchant. Les vaches levaient parfois la tête, puis reprenaient leur chemin. Hermès les suivait, heureux que son frère ait écouté sa musique.",
+  "language": "fr-FR",
+  "tradition": "grecque",
+  "catalog_id": "hermes-et-la-lyre",
+  "catalog_commit": "4a5bfe13df3dde5465869299796c0e5bbf3ab7aa",
+  "catalog_repo": "VachetVirginie/petits-mythes",
+  "collection": "mythes",
+  "batch_id": "github-50309227859",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "number": 10,
+  "audio": "ep_10.mp3",
+  "duration": 150,
+  "pub_date": "Fri, 18 Dec 2026 13:55:42 +0000",
+  "image": "ep_10.jpg",
+  "image_title": "La première chanson d’Hermès",
+  "image_kind": "show-cover",
+  "image_cover_hash": "b41af65e66edb8063f8957dc31f3bbebede5919b913014e734caded2e15ff153"
+}
