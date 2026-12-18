@@ -1,0 +1,20 @@
+{
+  "titre": "Kama et le trésor des sept coussins",
+  "description": "Kama transforme le canapé familial en une forteresse imprenable pour récupérer son doudou égaré. Mais un gardien un peu trop détendu bloque le passage secret.",
+  "objet": "un château de coussins",
+  "problematique": "Récupérer un objet perdu sous le canapé sans réveiller le gardien",
+  "texte": "Kama regarde sous le grand canapé avec un air très sérieux. Son doudou préféré a disparu dans la grotte aux moutons. Attends, attends, attends… J’ai une idée de super Kama ! Ce canapé n’est plus un canapé, c’est la montagne de l’Himalaya et le doudou est prisonnier au sommet. Pour y arriver, il faut construire le château de coussins le plus haut du monde entier. Mia la chienne shiba rousse arrive en trottinant et pose son museau tout frais sur le tapis comme une gentille gardienne de la montagne. Hijo le chat noir est déjà installé au milieu des coussins, totalement détendu et absolument décidé à ne pas bouger d’un seul poil. Kama souffle fort avec ses joues bien rondes. Il négocie avec Hijo en lui promettant une super séance de chatouille imaginaire si le chat accepte de bouger sa queue. Le chat noir baille lentement et daigne enfin libérer le passage vers le sommet. Kama grimpe courageusement, glisse un bras sous le tissu et pousse un grand cri de victoire en attrapant son doudou poussiéreux. Ouf, la montagne est sauvée et le doudou retrouve sa vraie place bien au chaud dans les bras de son héros de trois ans et demi. Petite aventure terminée. Grande idée pour demain !",
+  "language": "fr-FR",
+  "collection": "kama",
+  "batch_id": "github-50307681240",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Puck",
+  "number": 6,
+  "audio": "ep_6.mp3",
+  "duration": 80,
+  "pub_date": "Fri, 18 Dec 2026 13:51:26 +0000",
+  "image": "ep_6.jpg",
+  "image_title": "Kama et le trésor des sept coussins",
+  "image_kind": "show-cover",
+  "image_cover_hash": "6f0f8f7fd5e534e037e04b2c15b7cdc12872cfb2ef0ffa19c5069c50b1e2808c"
+}
