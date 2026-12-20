@@ -1,0 +1,22 @@
+{
+  "titre": "Les cinq jours de Nout",
+  "description": "Pour les anciens Égyptiens, Nout était la déesse du ciel. On l’imaginait comme une immense maman penchée au-dessus de la terre. Elle attendait des enfants et voulait trouver une place pour les accueillir.",
+  "texte": "Pour les anciens Égyptiens, Nout était la déesse du ciel. On l’imaginait comme une immense maman penchée au-dessus de la terre. Elle attendait des enfants et voulait trouver une place pour les accueillir.\n\nMais une règle difficile lui avait été imposée : ses enfants ne pourraient naître pendant aucun des jours de l’année. Nout les compta depuis le premier. Tous étaient pris. Elle recommença depuis le dernier. Il n’en restait toujours aucun.\n\nDans notre conte, elle avait rangé les jours comme de petits cailloux sur une table. Elle en rapprocha deux. Tout le reste glissa. Elle essaya de faire une place au milieu. Rien n’y faisait.\n\nThot vint la voir. C’était le dieu qui savait écrire et compter. Quand les autres dieux avaient besoin de comprendre quelque chose, ils lui demandaient souvent de l’aide.\n\n« Pourquoi comptes-tu encore ? » demanda-t-il. Nout lui expliqua la règle. Thot regarda les jours, puis le ciel du soir. La lune commençait à briller. Il eut une idée.\n\n« Et si nous fabriquions des jours qui n’existent pas encore ? » Nout leva la tête. Elle n’y avait pas pensé. « Mais avec quoi ? » Thot sourit sans répondre. Il avait d’abord quelqu’un à rencontrer.\n\nIl alla trouver la lune et lui proposa de jouer. Ils posèrent leurs pions, chacun d’un côté. Quand Thot gagnait une partie, la lune lui donnait un tout petit morceau de lumière.\n\nIls jouèrent longtemps. Parfois, la lune gagnait et riait en replaçant les pions. Thot attendait son tour et réfléchissait. Peu à peu, il réunit assez de lumière dans le creux de ses mains.\n\nIl revint auprès de Nout et posa les morceaux sur la table. Il en rapprocha deux, puis trois. Ils formèrent un jour entier. Thot recommença. Un deuxième jour brilla, puis un troisième.\n\nLe cinquième était encore pâle. Il restait une petite miette lumineuse au bord de la table. Thot la ramassa et l’ajouta. Cette fois, les cinq jours brillaient autant les uns que les autres.\n\n« Ceux-là ne faisaient pas partie de l’année ! » dit Nout. Elle les installa tout à la fin, après les jours qu’elle avait déjà comptés.\n\nDans les récits égyptiens, ces cinq jours accueillent la naissance de ses enfants. Ce soir-là, Nout cessa enfin de compter. Elle regarda les cinq lumières et commença à préparer leur arrivée.",
+  "language": "fr-FR",
+  "tradition": "égyptienne",
+  "catalog_id": "les-cinq-jours-de-nout",
+  "catalog_commit": "838a7ea4aeaf8a88384f1ce7e7e18225e7de02ab",
+  "catalog_repo": "VachetVirginie/petits-mythes",
+  "collection": "mythes",
+  "batch_id": "github-50639249757",
+  "tts_model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "number": 11,
+  "audio": "ep_11.mp3",
+  "duration": 164,
+  "pub_date": "Sun, 20 Dec 2026 14:46:52 +0000",
+  "image": "ep_11.jpg",
+  "image_title": "Les cinq jours de Nout",
+  "image_kind": "show-cover",
+  "image_cover_hash": "b41af65e66edb8063f8957dc31f3bbebede5919b913014e734caded2e15ff153"
+}
